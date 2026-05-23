@@ -1,0 +1,2723 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex,nofollow" />
+<title>Prague — Sejal · A Seven Day Dispatch · 23–29 May 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Caveat:wght@500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+<style>
+  :root {
+    --bg: #f6efe2;
+    --bg-warm: #f1e7d2;
+    --paper: #fdfaf2;
+    --paper-warm: #faf3e3;
+    --ink: #1a1410;
+    --ink-soft: #3a2f24;
+    --ink-mid: #5a4b3c;
+    --muted: #897a68;
+    --line: #d8c9ad;
+    --line-soft: #e8dcc4;
+
+    /* Day signature colors */
+    --c-sat: #b85042;
+    --c-sun: #c4923a;
+    --c-mon: #5d6b50;
+    --c-tue: #6b2c3a;
+    --c-wed: #3d4a5c;
+    --c-thu: #8a342a;
+    --c-fri: #7a6a52;
+
+    --terracotta: #b85042;
+    --terracotta-deep: #8a342a;
+    --gold: #c4923a;
+    --gold-deep: #8a6520;
+
+    /* Type colors */
+    --t-eat: #a1492b;
+    --t-tour: #7a4a18;
+    --t-work: #2f5c4f;
+    --t-shop: #8a3d6a;
+    --t-party: #5c2a3a;
+    --t-move: #6a5e4a;
+    --t-rest: #6a5a8a;
+    --t-exp: #b78a3a;
+    --t-warn: #a02020;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.6;
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  h1, h2, h3, h4, h5 {
+    font-family: 'Fraunces', Georgia, serif;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+    line-height: 1.1;
+    margin: 0;
+  }
+  a {
+    color: var(--terracotta-deep);
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.15s, color 0.15s;
+  }
+  a:hover { border-bottom-color: var(--terracotta); color: var(--terracotta); }
+
+  ::selection { background: var(--gold); color: var(--ink); }
+
+  /* ============== PASSWORD GATE ============== */
+  #gate {
+    position: fixed; inset: 0;
+    background: radial-gradient(ellipse at 50% 30%, #2a1f15 0%, #14100b 100%);
+    color: #f5ead2;
+    display: flex; align-items: center; justify-content: center;
+    z-index: 9999;
+    padding: 2rem;
+  }
+  #gate.hidden { display: none; }
+  .gate-inner { max-width: 480px; width: 100%; text-align: center; }
+  .gate-eyebrow {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.7rem; letter-spacing: 0.45em;
+    color: #c4923a; text-transform: uppercase;
+    margin-bottom: 2.5rem;
+    font-weight: 500;
+  }
+  .gate-inner h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(3rem, 7vw, 4.5rem);
+    color: #f9f3e0;
+    font-weight: 400;
+    margin-bottom: 0.5rem;
+    line-height: 1.0;
+  }
+  .gate-inner .sub {
+    font-family: 'Caveat', cursive;
+    color: #c4923a;
+    font-size: 1.7rem;
+    margin: 0.5rem 0 2.5rem;
+    line-height: 1.2;
+  }
+  .gate-inner form {
+    display: flex; flex-direction: column; gap: 0.6rem;
+    max-width: 320px; margin: 0 auto;
+  }
+  .gate-inner input {
+    background: transparent;
+    border: 1px solid rgba(245,234,210,0.25);
+    border-radius: 3px;
+    padding: 0.9rem 1rem;
+    color: #f5ead2;
+    font-family: inherit;
+    font-size: 1rem;
+    text-align: center;
+    letter-spacing: 0.05em;
+    transition: border-color 0.2s;
+  }
+  .gate-inner input:focus { outline: none; border-color: #c4923a; }
+  .gate-inner button {
+    background: #c4923a;
+    color: #14100b;
+    border: none;
+    padding: 0.9rem 1rem;
+    border-radius: 3px;
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    cursor: pointer;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    transition: background 0.2s;
+  }
+  .gate-inner button:hover { background: #d6a449; }
+  .gate-error {
+    color: #d68d80; font-size: 0.82rem;
+    margin-top: 0.5rem; min-height: 1rem;
+  }
+  .gate-hint {
+    margin-top: 3rem;
+    font-size: 0.7rem;
+    color: rgba(245,234,210,0.4);
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+
+  /* ============== NAV (3 ITEMS) ============== */
+  .topnav {
+    position: sticky; top: 0;
+    background: rgba(246,239,226,0.92);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--line);
+    z-index: 100;
+  }
+  .topnav-inner {
+    max-width: 1280px; margin: 0 auto;
+    padding: 0.9rem 1.5rem;
+    display: flex; gap: 2rem;
+    align-items: center; justify-content: space-between;
+  }
+  .brand {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.4rem;
+    color: var(--ink);
+    border: none;
+    letter-spacing: -0.02em;
+  }
+  .brand .dot { color: var(--terracotta); font-style: italic; }
+  .topnav-links {
+    display: flex; gap: 1.75rem;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.85rem;
+    letter-spacing: 0.03em;
+  }
+  .topnav-links a {
+    border: none;
+    color: var(--ink-mid);
+    padding: 0.3rem 0;
+    border-bottom: 1px solid transparent;
+    transition: all 0.15s;
+  }
+  .topnav-links a:hover, .topnav-links a.active {
+    color: var(--ink); border-bottom-color: var(--terracotta);
+  }
+  @media (max-width: 540px) {
+    .topnav-inner { gap: 1rem; padding: 0.75rem 1rem; }
+    .brand { font-size: 1.15rem; }
+    .topnav-links { gap: 1.1rem; font-size: 0.78rem; }
+  }
+
+  /* ============== HERO ============== */
+  .hero {
+    max-width: 1280px; margin: 0 auto;
+    padding: 5rem 1.5rem 3rem;
+    position: relative;
+  }
+  .hero-eyebrow {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.45em;
+    color: var(--terracotta);
+    text-transform: uppercase;
+    margin-bottom: 2rem;
+    font-weight: 500;
+  }
+  .hero-eyebrow .sep { color: var(--line); margin: 0 0.6rem; }
+  .hero h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(3.5rem, 11vw, 8.5rem);
+    line-height: 0.92;
+    margin-bottom: 1.25rem;
+    font-weight: 400;
+    letter-spacing: -0.02em;
+  }
+  .hero h1 .em { font-style: italic; color: var(--terracotta); }
+  .hero-sub {
+    font-family: 'Caveat', cursive;
+    font-size: clamp(1.6rem, 3vw, 2.4rem);
+    color: var(--ink-soft);
+    margin-bottom: 2.5rem;
+    line-height: 1.1;
+  }
+  .hero-meta {
+    display: flex; gap: 2rem;
+    flex-wrap: wrap;
+    padding: 1.5rem 0;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    margin-top: 1rem;
+    max-width: 920px;
+  }
+  .hero-stat .num {
+    font-family: 'Fraunces', serif;
+    font-size: 1.85rem;
+    color: var(--ink);
+    line-height: 1;
+    font-weight: 500;
+  }
+  .hero-stat .lbl {
+    font-size: 0.66rem; text-transform: uppercase;
+    letter-spacing: 0.22em; color: var(--muted);
+    margin-top: 0.4rem;
+    font-family: 'Inter', sans-serif;
+  }
+  .hero-tagline {
+    font-family: 'Fraunces', serif;
+    font-size: 1.25rem;
+    color: var(--ink-soft);
+    font-style: italic;
+    max-width: 680px;
+    margin-top: 2rem;
+    line-height: 1.5;
+  }
+
+  /* ============== DAY STRIP ============== */
+  .daystrip-wrap {
+    max-width: 1280px;
+    margin: 1rem auto 3rem;
+    padding: 0 1.5rem;
+  }
+  .daystrip-label {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.35em;
+    color: var(--terracotta);
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+    font-weight: 500;
+  }
+  .daystrip {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 0.6rem;
+  }
+  @media (max-width: 720px) {
+    .daystrip {
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    }
+  }
+  .daychip {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 0.85rem 0.9rem;
+    text-align: left;
+    transition: all 0.18s;
+    border-left-width: 3px;
+    display: block;
+  }
+  .daychip:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(26,20,16,0.06);
+  }
+  .daychip .n {
+    font-family: 'Fraunces', serif;
+    font-size: 0.95rem;
+    color: var(--ink);
+    font-weight: 500;
+    letter-spacing: -0.01em;
+  }
+  .daychip .day {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    margin: 0.3rem 0 0.15rem;
+  }
+  .daychip .theme {
+    font-family: 'Caveat', cursive;
+    font-size: 1.05rem;
+    color: var(--ink-soft);
+    line-height: 1.05;
+  }
+  .daychip[data-day="1"] { border-left-color: var(--c-sat); } .daychip[data-day="1"] .day { color: var(--c-sat); }
+  .daychip[data-day="2"] { border-left-color: var(--c-sun); } .daychip[data-day="2"] .day { color: var(--c-sun); }
+  .daychip[data-day="3"] { border-left-color: var(--c-mon); } .daychip[data-day="3"] .day { color: var(--c-mon); }
+  .daychip[data-day="4"] { border-left-color: var(--c-tue); } .daychip[data-day="4"] .day { color: var(--c-tue); }
+  .daychip[data-day="5"] { border-left-color: var(--c-wed); } .daychip[data-day="5"] .day { color: var(--c-wed); }
+  .daychip[data-day="6"] { border-left-color: var(--c-thu); } .daychip[data-day="6"] .day { color: var(--c-thu); }
+  .daychip[data-day="7"] { border-left-color: var(--c-fri); } .daychip[data-day="7"] .day { color: var(--c-fri); }
+
+  /* ============== MASTER MAP ============== */
+  .masterview {
+    max-width: 1280px;
+    margin: 1rem auto 4rem;
+    padding: 0 1.5rem;
+  }
+  .masterview-head {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 1.5rem;
+    align-items: end;
+    margin-bottom: 1.25rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--line);
+  }
+  .masterview-head .label {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.35em;
+    color: var(--terracotta);
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+  }
+  .masterview-head h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(1.8rem, 4vw, 2.6rem);
+    line-height: 1;
+    font-weight: 400;
+    letter-spacing: -0.015em;
+    margin: 0;
+  }
+  .masterview-head h2 .em {
+    font-style: italic;
+    color: var(--terracotta);
+  }
+  .masterview-head .sub {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    color: var(--ink-soft);
+    font-size: 1rem;
+    margin-top: 0.45rem;
+    line-height: 1.45;
+    max-width: 540px;
+  }
+  .masterview-head .actions {
+    display: flex; gap: 0.6rem; flex-wrap: wrap;
+    justify-content: flex-end;
+    padding-bottom: 0.25rem;
+  }
+  .masterview-head .actions a {
+    border: 1.5px solid #1a73e8;
+    color: #1a73e8;
+    padding: 0.55rem 1rem;
+    border-radius: 4px;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: all 0.15s;
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    background: white;
+  }
+  .masterview-head .actions a:hover {
+    background: #1a73e8; color: white;
+  }
+  @media (max-width: 720px) {
+    .masterview-head { grid-template-columns: 1fr; gap: 0.75rem; }
+    .masterview-head .actions { justify-content: flex-start; }
+  }
+  .masterview-frame {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16/10;
+    border-radius: 4px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    background: var(--bg-warm);
+  }
+  .masterview-frame iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%; height: 100%;
+    border: 0;
+    display: block;
+  }
+  @media (max-width: 720px) {
+    .masterview-frame { aspect-ratio: 4/5; }
+  }
+  .masterview-note {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.78rem;
+    color: var(--muted);
+    margin-top: 0.85rem;
+    line-height: 1.5;
+  }
+
+  /* ============== DAY SPREAD ============== */
+  .day {
+    max-width: 1280px;
+    margin: 5rem auto 0;
+    padding: 0 1.5rem;
+    scroll-margin-top: 80px;
+  }
+  .day-banner {
+    border-top: 1px solid var(--ink);
+    padding-top: 1.25rem;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: start;
+    gap: 2rem;
+    margin-bottom: 2rem;
+  }
+  .day-banner .left .crumb {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 0.5rem;
+  }
+  .day-banner .left .crumb .dnum {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    color: var(--ink);
+    text-transform: none;
+    letter-spacing: 0;
+    font-size: 0.85rem;
+    margin-right: 0.5rem;
+  }
+  .day-banner .left h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2.4rem, 6vw, 4.5rem);
+    line-height: 0.95;
+    font-weight: 400;
+    margin-bottom: 0.6rem;
+    letter-spacing: -0.015em;
+  }
+  .day-banner .left h2 .em {
+    font-style: italic;
+  }
+  .day[data-day="1"] .day-banner .left h2 .em { color: var(--c-sat); }
+  .day[data-day="2"] .day-banner .left h2 .em { color: var(--c-sun); }
+  .day[data-day="3"] .day-banner .left h2 .em { color: var(--c-mon); }
+  .day[data-day="4"] .day-banner .left h2 .em { color: var(--c-tue); }
+  .day[data-day="5"] .day-banner .left h2 .em { color: var(--c-wed); }
+  .day[data-day="6"] .day-banner .left h2 .em { color: var(--c-thu); }
+  .day[data-day="7"] .day-banner .left h2 .em { color: var(--c-fri); }
+  .day-banner .left .sub {
+    font-family: 'Caveat', cursive;
+    font-size: 1.6rem;
+    color: var(--ink-soft);
+    line-height: 1.1;
+  }
+  .day-banner .right {
+    font-family: 'Fraunces', serif;
+    font-size: 0.85rem;
+    color: var(--muted);
+    text-align: right;
+    padding-top: 0.5rem;
+    white-space: nowrap;
+  }
+  .day-banner .right .date {
+    font-size: 1.05rem;
+    color: var(--ink);
+    font-weight: 500;
+  }
+  @media (max-width: 600px) {
+    .day-banner { grid-template-columns: 1fr; gap: 1rem; }
+    .day-banner .right { text-align: left; }
+  }
+
+  /* DAY GRID — sidebar + timeline */
+  .day-grid {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 3rem;
+    align-items: start;
+  }
+  @media (max-width: 880px) {
+    .day-grid { grid-template-columns: 1fr; gap: 2rem; }
+  }
+  .sidebar { font-family: 'Inter', sans-serif; }
+  .sidebar .block {
+    background: var(--paper-warm);
+    border-radius: 4px;
+    padding: 1.15rem 1.25rem;
+    margin-bottom: 1rem;
+    border: 1px solid var(--line-soft);
+    position: relative;
+  }
+  .sidebar .block h4 {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--terracotta);
+    margin-bottom: 0.7rem;
+    font-weight: 600;
+  }
+  .day[data-day="1"] .sidebar .block h4 { color: var(--c-sat); }
+  .day[data-day="2"] .sidebar .block h4 { color: var(--c-sun); }
+  .day[data-day="3"] .sidebar .block h4 { color: var(--c-mon); }
+  .day[data-day="4"] .sidebar .block h4 { color: var(--c-tue); }
+  .day[data-day="5"] .sidebar .block h4 { color: var(--c-wed); }
+  .day[data-day="6"] .sidebar .block h4 { color: var(--c-thu); }
+  .day[data-day="7"] .sidebar .block h4 { color: var(--c-fri); }
+  .weather-temps {
+    font-family: 'Fraunces', serif;
+    font-size: 1.55rem;
+    line-height: 1;
+    margin-bottom: 0.4rem;
+  }
+  .weather-temps .hi { color: var(--terracotta); font-weight: 500; }
+  .weather-temps .slash { color: var(--muted); margin: 0 0.2rem; }
+  .weather-temps .lo { color: var(--ink-soft); }
+  .weather-cond {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    color: var(--ink-mid);
+    font-size: 0.95rem;
+    margin-bottom: 0.5rem;
+  }
+  .weather-detail {
+    font-size: 0.78rem;
+    color: var(--muted);
+    line-height: 1.55;
+  }
+  .outfit-body {
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+    line-height: 1.6;
+  }
+  .outfit-body strong { color: var(--ink); font-weight: 600; }
+  .outfit-body em { color: var(--terracotta-deep); font-style: italic; }
+  .postcard {
+    background: linear-gradient(135deg, #faf3e3 0%, #f5e9cf 100%);
+    border: 1px solid var(--line);
+    padding: 1.25rem 1.3rem;
+    position: relative;
+    border-radius: 2px;
+    transform: rotate(-0.4deg);
+  }
+  .postcard::before {
+    content: "POSTCARD";
+    position: absolute;
+    top: 0.65rem; right: 0.85rem;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.55rem;
+    letter-spacing: 0.3em;
+    color: var(--muted);
+    font-weight: 600;
+  }
+  .postcard p {
+    font-family: 'Caveat', cursive;
+    font-size: 1.25rem;
+    color: var(--ink-soft);
+    line-height: 1.25;
+    margin: 0.5rem 0 0;
+  }
+
+  /* TIMELINE */
+  .timeline {
+    border-left: 1px solid var(--line);
+    padding-left: 0;
+  }
+  .stop {
+    display: grid;
+    grid-template-columns: 76px 1fr;
+    gap: 1.2rem;
+    padding: 1rem 0 1rem 1.25rem;
+    border-bottom: 1px dashed var(--line);
+    position: relative;
+  }
+  .stop:first-child { padding-top: 0.3rem; }
+  .stop:last-child { border-bottom: none; padding-bottom: 0.5rem; }
+  .stop::before {
+    content: "";
+    position: absolute;
+    left: -4px; top: 1.35rem;
+    width: 7px; height: 7px;
+    background: var(--paper);
+    border: 1.5px solid var(--terracotta);
+    border-radius: 50%;
+  }
+  .stop:first-child::before { top: 0.65rem; }
+  .day[data-day="1"] .stop::before { border-color: var(--c-sat); }
+  .day[data-day="2"] .stop::before { border-color: var(--c-sun); }
+  .day[data-day="3"] .stop::before { border-color: var(--c-mon); }
+  .day[data-day="4"] .stop::before { border-color: var(--c-tue); }
+  .day[data-day="5"] .stop::before { border-color: var(--c-wed); }
+  .day[data-day="6"] .stop::before { border-color: var(--c-thu); }
+  .day[data-day="7"] .stop::before { border-color: var(--c-fri); }
+  .stop .t {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.82rem;
+    color: var(--ink);
+    font-weight: 500;
+    padding-top: 0.15rem;
+    letter-spacing: 0.01em;
+  }
+  .stop .b { min-width: 0; }
+  .stop .title {
+    font-family: 'Fraunces', serif;
+    font-size: 1.05rem;
+    font-weight: 500;
+    color: var(--ink);
+    margin-bottom: 0.25rem;
+    line-height: 1.3;
+    display: flex; align-items: baseline; gap: 0.6rem;
+    flex-wrap: wrap;
+  }
+  .stop .badge {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.58rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    padding: 0.18rem 0.5rem;
+    border-radius: 2px;
+    text-transform: uppercase;
+    color: white;
+    flex-shrink: 0;
+    position: relative;
+    top: -0.15rem;
+  }
+  .badge.EAT { background: var(--t-eat); }
+  .badge.TOUR { background: var(--t-tour); }
+  .badge.WORK { background: var(--t-work); }
+  .badge.SHOP { background: var(--t-shop); }
+  .badge.PARTY { background: var(--t-party); }
+  .badge.MOVE { background: var(--t-move); }
+  .badge.REST { background: var(--t-rest); }
+  .badge.EXP { background: var(--t-exp); }
+  .badge.WARN { background: var(--t-warn); }
+  .stop .details {
+    font-size: 0.92rem;
+    color: var(--ink-mid);
+    line-height: 1.6;
+    margin-bottom: 0.5rem;
+  }
+  .stop .details strong { color: var(--ink); font-weight: 500; }
+  .stop .details em { color: var(--terracotta-deep); }
+  .stop .meta {
+    display: flex; gap: 1rem;
+    font-size: 0.76rem;
+    align-items: center;
+    flex-wrap: wrap;
+    color: var(--muted);
+  }
+  .stop .cost {
+    color: var(--terracotta-deep);
+    font-weight: 500;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.78rem;
+  }
+  .stop .maplink {
+    border: none;
+    color: var(--ink-mid);
+    display: inline-flex; align-items: center; gap: 0.25rem;
+    font-size: 0.76rem;
+  }
+  .stop .maplink:hover { color: var(--terracotta); border: none; }
+  .stop .maplink::before { content: "↗"; opacity: 0.6; }
+
+  /* HIGHLIGHT MOMENT */
+  .highlight {
+    margin: 3rem 0 2rem;
+    padding: 2rem;
+    background: var(--paper-warm);
+    border-left: 3px solid var(--terracotta);
+    border-radius: 0 4px 4px 0;
+    position: relative;
+  }
+  .day[data-day="1"] .highlight { border-left-color: var(--c-sat); }
+  .day[data-day="2"] .highlight { border-left-color: var(--c-sun); }
+  .day[data-day="3"] .highlight { border-left-color: var(--c-mon); }
+  .day[data-day="4"] .highlight { border-left-color: var(--c-tue); }
+  .day[data-day="5"] .highlight { border-left-color: var(--c-wed); }
+  .day[data-day="6"] .highlight { border-left-color: var(--c-thu); }
+  .day[data-day="7"] .highlight { border-left-color: var(--c-fri); }
+  .highlight .tag {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.62rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--terracotta);
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+  }
+  .day[data-day="1"] .highlight .tag { color: var(--c-sat); }
+  .day[data-day="2"] .highlight .tag { color: var(--c-sun); }
+  .day[data-day="3"] .highlight .tag { color: var(--c-mon); }
+  .day[data-day="4"] .highlight .tag { color: var(--c-tue); }
+  .day[data-day="5"] .highlight .tag { color: var(--c-wed); }
+  .day[data-day="6"] .highlight .tag { color: var(--c-thu); }
+  .day[data-day="7"] .highlight .tag { color: var(--c-fri); }
+  .highlight h3 {
+    font-family: 'Fraunces', serif;
+    font-size: 1.4rem;
+    color: var(--ink);
+    margin-bottom: 0.6rem;
+    font-weight: 500;
+    line-height: 1.25;
+  }
+  .highlight p {
+    font-family: 'Fraunces', serif;
+    font-size: 1rem;
+    color: var(--ink-soft);
+    line-height: 1.65;
+    margin: 0;
+    font-style: italic;
+  }
+
+  /* MAP + GOOGLE MAPS BUTTON */
+  .map-wrap {
+    margin-top: 3rem;
+  }
+  .map-wrap h4 {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.68rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 1rem;
+    font-weight: 500;
+  }
+  .map-wrap h4 .label {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    color: var(--ink);
+    text-transform: none;
+    letter-spacing: 0;
+    margin-left: 0.6rem;
+    font-size: 1.05rem;
+    font-weight: 500;
+  }
+  .leaflet-map {
+    height: 420px;
+    width: 100%;
+    border-radius: 4px;
+    border: 1px solid var(--line);
+    background: var(--bg-warm);
+  }
+  @media (max-width: 600px) {
+    .leaflet-map { height: 320px; }
+  }
+  .route-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    background: white;
+    color: #1a73e8;
+    border: 1.5px solid #1a73e8;
+    padding: 0.75rem 1.2rem;
+    border-radius: 4px;
+    font-family: 'Inter', sans-serif;
+    font-weight: 500;
+    font-size: 0.88rem;
+    margin-top: 1rem;
+    text-decoration: none;
+    transition: all 0.15s;
+    letter-spacing: 0.01em;
+  }
+  .route-btn:hover {
+    background: #1a73e8;
+    color: white;
+    border-color: #1a73e8;
+  }
+  .route-btn svg { width: 18px; height: 18px; flex-shrink: 0; }
+  .route-btn .stops {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.74rem;
+    opacity: 0.7;
+    margin-left: 0.35rem;
+    letter-spacing: 0.04em;
+  }
+
+  /* DAY DIVIDER */
+  .day-divider {
+    max-width: 1280px;
+    margin: 4rem auto 0;
+    padding: 0 1.5rem;
+    text-align: center;
+    color: var(--muted);
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 1rem;
+  }
+  .day-divider::before,
+  .day-divider::after {
+    content: "";
+    display: inline-block;
+    width: 60px;
+    height: 1px;
+    background: var(--line);
+    vertical-align: middle;
+    margin: 0 1rem;
+  }
+
+  /* ============== PLAN SECTION ============== */
+  .plan {
+    max-width: 1280px;
+    margin: 6rem auto 0;
+    padding: 0 1.5rem;
+    scroll-margin-top: 80px;
+  }
+  .plan-header {
+    border-top: 1px solid var(--ink);
+    padding-top: 1.5rem;
+    text-align: center;
+    margin-bottom: 3rem;
+  }
+  .plan-header .label {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.4em;
+    color: var(--terracotta);
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+    font-weight: 500;
+  }
+  .plan-header h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2.2rem, 5vw, 3.5rem);
+    line-height: 1;
+    font-weight: 400;
+    margin-bottom: 0.75rem;
+  }
+  .plan-header h2 .em { font-style: italic; color: var(--terracotta); }
+  .plan-header .lede {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    color: var(--ink-soft);
+    font-size: 1.1rem;
+    max-width: 580px;
+    margin: 0 auto;
+  }
+  .plan-nav {
+    display: flex;
+    gap: 0.5rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 3rem;
+    padding: 1rem 0;
+    border-top: 1px solid var(--line-soft);
+    border-bottom: 1px solid var(--line-soft);
+  }
+  .plan-nav a {
+    border: 1px solid transparent;
+    padding: 0.4rem 0.95rem;
+    font-size: 0.78rem;
+    font-family: 'Inter', sans-serif;
+    color: var(--ink-mid);
+    border-radius: 999px;
+    letter-spacing: 0.04em;
+    transition: all 0.15s;
+  }
+  .plan-nav a:hover, .plan-nav a.active {
+    background: var(--ink);
+    color: var(--paper);
+    border-color: var(--ink);
+  }
+  .plan-section {
+    margin-bottom: 5rem;
+    scroll-margin-top: 80px;
+  }
+  .plan-section > h3 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 2rem;
+    font-weight: 400;
+    margin-bottom: 0.4rem;
+    letter-spacing: -0.01em;
+  }
+  .plan-section > h3 .em { font-style: italic; color: var(--terracotta); }
+  .plan-section > .intro {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    color: var(--ink-soft);
+    margin-bottom: 2rem;
+    max-width: 720px;
+    font-size: 1.05rem;
+  }
+
+  /* ============== TABLES ============== */
+  .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  table.tbl {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--paper);
+    font-size: 0.88rem;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  table.tbl th {
+    text-align: left;
+    background: var(--bg-warm);
+    padding: 0.85rem 1rem;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.68rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    font-weight: 600;
+    border-bottom: 1px solid var(--line);
+  }
+  table.tbl td {
+    padding: 0.8rem 1rem;
+    border-bottom: 1px solid var(--line-soft);
+    vertical-align: top;
+    color: var(--ink-soft);
+    line-height: 1.55;
+  }
+  table.tbl tr:last-child td { border-bottom: none; }
+  table.tbl tr:hover td { background: var(--bg-warm); }
+  table.tbl .price {
+    color: var(--terracotta-deep);
+    font-weight: 500;
+    white-space: nowrap;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.82rem;
+  }
+  table.tbl .grouphdr td {
+    background: var(--paper-warm);
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    color: var(--terracotta-deep);
+    font-size: 0.92rem;
+    padding: 0.7rem 1rem;
+  }
+  .maplink-inline {
+    border: none;
+    color: var(--muted);
+    font-size: 0.76rem;
+    margin-left: 0.4rem;
+  }
+  .maplink-inline:hover { color: var(--terracotta); border: none; }
+
+  /* PILLS */
+  .pill {
+    display: inline-block;
+    font-size: 0.68rem;
+    font-weight: 600;
+    padding: 0.18rem 0.55rem;
+    border-radius: 999px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    font-family: 'Inter', sans-serif;
+  }
+  .pill.urgent { background: var(--terracotta); color: white; }
+  .pill.soon { background: var(--gold); color: white; }
+  .pill.soft { background: var(--line-soft); color: var(--ink-soft); }
+  .pill.done { background: #6b7c5a; color: white; }
+
+  /* CARDS */
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1rem;
+  }
+  .card {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 1.25rem 1.35rem;
+  }
+  .card h4 {
+    font-family: 'Fraunces', serif;
+    font-size: 1.1rem;
+    color: var(--ink);
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+  }
+  .card .body {
+    font-size: 0.88rem;
+    color: var(--ink-soft);
+    line-height: 1.55;
+  }
+
+  /* CHECKLIST */
+  .checkgroup-title {
+    font-family: 'Fraunces', serif;
+    font-size: 1.15rem;
+    margin: 2rem 0 0.75rem;
+    color: var(--ink);
+    font-weight: 500;
+  }
+  .checkgroup-title:first-child { margin-top: 0; }
+  .checklist {
+    list-style: none;
+    padding: 0; margin: 0;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  @media (min-width: 720px) {
+    .checklist.two-col { grid-template-columns: 1fr 1fr; gap: 0 1.5rem; }
+  }
+  .checklist li {
+    display: flex;
+    gap: 0.75rem;
+    align-items: flex-start;
+    font-size: 0.9rem;
+    line-height: 1.55;
+    color: var(--ink-soft);
+    padding: 0.55rem 0;
+    border-bottom: 1px dashed var(--line-soft);
+  }
+  .checklist li::before {
+    content: "";
+    width: 14px; height: 14px;
+    border: 1.5px solid var(--terracotta);
+    border-radius: 2px;
+    flex-shrink: 0;
+    margin-top: 0.25rem;
+  }
+
+  /* PHRASES */
+  .phrase-block {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    overflow: hidden;
+    margin-bottom: 1.25rem;
+  }
+  .phrase-block h4 {
+    padding: 0.85rem 1.1rem;
+    background: var(--bg-warm);
+    font-family: 'Inter', sans-serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--ink);
+    border-bottom: 1px solid var(--line);
+    font-weight: 600;
+  }
+  .phrase {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    padding: 0.6rem 1.1rem;
+    border-bottom: 1px dashed var(--line-soft);
+    gap: 1rem;
+    align-items: center;
+  }
+  .phrase:last-child { border-bottom: none; }
+  .phrase .en { color: var(--ink-soft); font-size: 0.88rem; }
+  .phrase .cz {
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    color: var(--ink);
+    font-size: 1rem;
+  }
+  .phrase .pr {
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--terracotta-deep);
+    font-size: 0.78rem;
+    font-style: italic;
+  }
+  @media (max-width: 640px) {
+    .phrase { grid-template-columns: 1fr; gap: 0.2rem; }
+  }
+
+  /* INFO BLOCKS */
+  .info-block {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 1.5rem;
+    margin-bottom: 1rem;
+  }
+  .info-block h4 {
+    font-family: 'Fraunces', serif;
+    font-size: 1.15rem;
+    margin-bottom: 0.85rem;
+    color: var(--ink);
+    font-weight: 500;
+  }
+  .info-row {
+    display: grid;
+    grid-template-columns: 210px 1fr;
+    gap: 1rem;
+    padding: 0.4rem 0;
+    font-size: 0.88rem;
+    border-bottom: 1px dashed var(--line-soft);
+  }
+  .info-row:last-child { border-bottom: none; }
+  .info-row .k { color: var(--muted); font-size: 0.82rem; }
+  .info-row .v { color: var(--ink-soft); word-break: break-word; }
+  .info-row .v.emerg {
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--terracotta-deep);
+    font-weight: 500;
+    font-size: 1rem;
+  }
+  @media (max-width: 600px) {
+    .info-row { grid-template-columns: 1fr; gap: 0.1rem; }
+  }
+
+  /* BUDGET STATS */
+  .budget-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 0.75rem;
+    margin-bottom: 2rem;
+  }
+  .bstat {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    padding: 1rem 1.2rem;
+    border-radius: 4px;
+    text-align: center;
+  }
+  .bstat .num {
+    font-family: 'Fraunces', serif;
+    font-size: 1.5rem;
+    color: var(--ink);
+    font-weight: 500;
+  }
+  .bstat .lbl {
+    font-size: 0.66rem;
+    text-transform: uppercase;
+    letter-spacing: 0.17em;
+    color: var(--muted);
+    margin-bottom: 0.4rem;
+    font-family: 'Inter', sans-serif;
+  }
+  .bstat.total { background: var(--terracotta); border-color: var(--terracotta); }
+  .bstat.total .num, .bstat.total .lbl { color: white; }
+  .bstat .inr {
+    font-size: 0.74rem;
+    color: var(--muted);
+    margin-top: 0.3rem;
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .bstat.total .inr { color: rgba(255,255,255,0.75); }
+
+  /* TOUR COVERAGE */
+  .coverage-cell { text-align: center; font-size: 1rem; }
+  .coverage-cell.yes { color: #5d6b50; font-weight: 600; }
+  .coverage-cell.no { color: var(--muted); opacity: 0.35; }
+  .coverage-cell.warn { color: var(--gold-deep); }
+
+  /* NOTE BOX */
+  .note {
+    background: rgba(196,146,58,0.08);
+    border-left: 3px solid var(--gold);
+    padding: 0.9rem 1.1rem;
+    margin: 1rem 0;
+    font-size: 0.88rem;
+    color: var(--ink-soft);
+    border-radius: 0 4px 4px 0;
+    line-height: 1.55;
+  }
+  .note strong { color: var(--gold-deep); }
+
+  /* TRANSIT LIST */
+  .transit-day {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    margin-bottom: 1rem;
+    overflow: hidden;
+  }
+  .transit-day h4 {
+    background: var(--bg-warm);
+    padding: 0.85rem 1.1rem;
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    border-bottom: 1px solid var(--line);
+    color: var(--ink);
+    display: flex; justify-content: space-between;
+    align-items: baseline;
+  }
+  .transit-day h4 .km {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.78rem;
+    color: var(--muted);
+    font-weight: 400;
+  }
+  .transit-row {
+    display: grid;
+    grid-template-columns: 1fr 80px 80px;
+    gap: 1rem;
+    padding: 0.55rem 1.1rem;
+    border-bottom: 1px dashed var(--line-soft);
+    font-size: 0.85rem;
+    align-items: center;
+  }
+  .transit-row:last-child { border-bottom: none; }
+  .transit-row .leg { color: var(--ink-soft); }
+  .transit-row .dist, .transit-row .time {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.78rem;
+    color: var(--muted);
+    text-align: right;
+  }
+  .transit-row.mode {
+    background: var(--paper-warm);
+  }
+  .transit-row.mode .leg {
+    font-weight: 500;
+    color: var(--ink);
+    font-family: 'Inter', sans-serif;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+  }
+  @media (max-width: 600px) {
+    .transit-row { grid-template-columns: 1fr; gap: 0.2rem; }
+    .transit-row .dist, .transit-row .time { text-align: left; }
+  }
+
+  /* FOOTER */
+  .footer {
+    text-align: center;
+    padding: 5rem 1.5rem 3rem;
+    color: var(--muted);
+    font-family: 'Fraunces', serif;
+  }
+  .footer .signoff {
+    font-family: 'Caveat', cursive;
+    font-size: 1.6rem;
+    color: var(--terracotta-deep);
+    margin-bottom: 0.5rem;
+    line-height: 1.1;
+  }
+  .footer .small {
+    font-family: 'Inter', sans-serif;
+    font-style: normal;
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    margin-top: 1.5rem;
+    color: var(--muted);
+  }
+
+  /* REDUCED MOTION */
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ============== PASSWORD GATE ============== -->
+<div id="gate">
+  <div class="gate-inner">
+    <div class="gate-eyebrow">— Solo Travelogue · MMXXVI —</div>
+    <h1>Prague</h1>
+    <div class="sub">a seven day dispatch</div>
+    <form id="gateForm" autocomplete="off">
+      <input type="password" id="gatePass" placeholder="Password" autocomplete="off" autocapitalize="none" spellcheck="false" />
+      <button type="submit">Enter</button>
+      <div class="gate-error" id="gateError"></div>
+    </form>
+    <div class="gate-hint">23 — 29 May 2026</div>
+  </div>
+</div>
+
+<!-- ============== CONTENT ============== -->
+<main id="content" hidden>
+
+<nav class="topnav">
+  <div class="topnav-inner">
+    <a href="#top" class="brand">Prague<span class="dot">.</span></a>
+    <div class="topnav-links">
+      <a href="#days">The Week</a>
+      <a href="#plan">The Plan</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="hero-eyebrow">Solo Travelogue<span class="sep">·</span>Sejal Mohata<span class="sep">·</span>Bohemia MMXXVI</div>
+  <h1>Prague,<br><span class="em">a slow week.</span></h1>
+  <div class="hero-sub">seven days of castles, kafka, alchemy, three duck dinners.</div>
+  <div class="hero-meta">
+    <div class="hero-stat"><div class="num">7</div><div class="lbl">Nights</div></div>
+    <div class="hero-stat"><div class="num">3</div><div class="lbl">Walking tours</div></div>
+    <div class="hero-stat"><div class="num">17</div><div class="lbl">Meals out</div></div>
+    <div class="hero-stat"><div class="num">3</div><div class="lbl">Coworking days</div></div>
+    <div class="hero-stat"><div class="num">38<small style="font-size:0.7em;color:var(--muted);">km</small></div><div class="lbl">On foot</div></div>
+    <div class="hero-stat"><div class="num">€1,111</div><div class="lbl">All-in budget</div></div>
+  </div>
+  <p class="hero-tagline">Bookended by a 00:25 train arrival and a 05:30 flight to Florence. Everything in between hand-paced — Saturdays slow, Sundays vintage, Mondays reflective, evenings golden.</p>
+</header>
+
+<div class="daystrip-wrap" id="days">
+  <div class="daystrip-label">— The Days —</div>
+  <div class="daystrip">
+    <a href="#day-1" class="daychip" data-day="1"><div class="n">01.</div><div class="day">Sat 23</div><div class="theme">Slow arrival</div></a>
+    <a href="#day-2" class="daychip" data-day="2"><div class="n">02.</div><div class="day">Sun 24</div><div class="theme">Flea &amp; Kafka</div></a>
+    <a href="#day-3" class="daychip" data-day="3"><div class="n">03.</div><div class="day">Mon 25</div><div class="theme">Reflection &amp; spree</div></a>
+    <a href="#day-4" class="daychip" data-day="4"><div class="n">04.</div><div class="day">Tue 26</div><div class="theme">Locus &amp; Letná</div></a>
+    <a href="#day-5" class="daychip" data-day="5"><div class="n">05.</div><div class="day">Wed 27</div><div class="theme">Duck &amp; magic walk</div></a>
+    <a href="#day-6" class="daychip" data-day="6"><div class="n">06.</div><div class="day">Thu 28</div><div class="theme">Last day, slow</div></a>
+    <a href="#day-7" class="daychip" data-day="7"><div class="n">07.</div><div class="day">Fri 29</div><div class="theme">→ Florence</div></a>
+  </div>
+</div>
+
+<section class="masterview">
+  <div class="masterview-head">
+    <div>
+      <div class="label">— On the map —</div>
+      <h2>The whole week, <span class="em">pinned.</span></h2>
+      <div class="sub">My custom Google My Map with every stop. Per-day routes are further down in each day card.</div>
+    </div>
+    <div class="actions">
+      <a href="https://www.google.com/maps/d/viewer?mid=1ZSZSaKZBSFHwzKhj7ECUpymFjF4ck2U" target="_blank" rel="noopener">Open in My Maps ↗</a>
+    </div>
+  </div>
+  <div class="masterview-frame">
+    <iframe
+      src="https://www.google.com/maps/d/embed?mid=1ZSZSaKZBSFHwzKhj7ECUpymFjF4ck2U&ehbc=2E312F"
+      loading="lazy"
+      referrerpolicy="no-referrer-when-downgrade"
+      allowfullscreen></iframe>
+  </div>
+  <div class="masterview-note">
+    Toggle layers in the legend (top-left of the map) to filter by day. If the map appears blank, the sharing setting may not be public — open <a href="https://www.google.com/maps/d/u/0/edit?mid=1ZSZSaKZBSFHwzKhj7ECUpymFjF4ck2U" target="_blank" rel="noopener">My Maps</a> → Share → set "General access" to <em>Anyone with the link · Viewer</em>.
+  </div>
+</section>
+
+<div id="days-host"></div>
+
+<!-- ============== PLAN SECTION ============== -->
+<section class="plan" id="plan">
+  <div class="plan-header">
+    <div class="label">— The Plan —</div>
+    <h2>Everything <span class="em">practical</span></h2>
+    <p class="lede">Bookings, restaurants, shopping, packing, transit, money, phrases, safety. Screenshot what you need offline.</p>
+  </div>
+
+  <div class="plan-nav" id="planNav">
+    <a href="#p-bookings">Bookings</a>
+    <a href="#p-eat">Eat</a>
+    <a href="#p-shop">Shop</a>
+    <a href="#p-pack">Pack</a>
+    <a href="#p-transit">Transit</a>
+    <a href="#p-budget">Budget</a>
+    <a href="#p-phrases">Czech</a>
+    <a href="#p-info">Info &amp; safety</a>
+    <a href="#p-pretrip">Pre-trip</a>
+    <a href="#p-tours">Tour coverage</a>
+  </div>
+
+  <div class="plan-section" id="p-bookings">
+    <h3>Bookings <span class="em">&amp; action items</span></h3>
+    <div class="intro">Sorted by urgency. Red = today / tomorrow. Orange = next 48h. Yellow = nice to have.</div>
+    <div class="table-scroll">
+      <table class="tbl" id="t-bookings"><thead><tr><th>Booking</th><th>When</th><th>Action</th><th>Price</th><th>Urgency</th></tr></thead><tbody></tbody></table>
+    </div>
+  </div>
+
+  <div class="plan-section" id="p-eat">
+    <h3>Eat — <span class="em">restaurants, cafés, quick bites</span></h3>
+    <div class="intro">Booked dinners, work-day lunches, and 25+ backups within walking distance of the hostel or the cowork.</div>
+    <div class="table-scroll">
+      <table class="tbl" id="t-rest"><thead><tr><th>Spot</th><th>Type</th><th>When</th><th>Order / notes</th></tr></thead><tbody></tbody></table>
+    </div>
+
+    <h4 style="font-family:'Fraunces',serif; font-size:1.3rem; margin: 3rem 0 0.4rem; color: var(--ink); font-weight:500;">Local Czech dishes — <em style="color:var(--terracotta);">safe-list</em></h4>
+    <div class="intro">Filtered for no-beef / no-pork. Safe options first; ⚠️ = verify; ❌ = avoid.</div>
+    <div class="table-scroll">
+      <table class="tbl" id="t-dishes"><thead><tr><th>Category</th><th>Czech</th><th>English</th><th>Where</th></tr></thead><tbody></tbody></table>
+    </div>
+  </div>
+
+  <div class="plan-section" id="p-shop">
+    <h3>Shop — <span class="em">skincare, gifts, vintage</span></h3>
+    <div class="intro">Czech specialties that don't exist in Italy. Glass + alcohol go in checked luggage (wrap in clothes).</div>
+    <div class="table-scroll">
+      <table class="tbl" id="t-shop"><thead><tr><th>Category</th><th>Brand &amp; product</th><th>Where</th><th>Price</th><th>Why it works</th></tr></thead><tbody></tbody></table>
+    </div>
+  </div>
+
+  <div class="plan-section" id="p-pack">
+    <h3>Pack — <span class="em">by occasion</span></h3>
+    <div class="intro">Grouped by activity. Skim the morning of, not the night before.</div>
+    <div id="packing-host"></div>
+  </div>
+
+  <div class="plan-section" id="p-transit">
+    <h3>Transit — <span class="em">the no-Bolt plan</span></h3>
+    <div class="intro">~38 km on foot over the week, plus 7 metro/tram rides. Bolt only for the 00:25 arrival and 04:50 airport run. Marathon distance — Compeed + merino socks.</div>
+    <div class="note"><strong>Survival kit:</strong> 3 packs of Compeed blister plasters, merino wool socks (no cotton), NO new shoes. Cobblestones are brutal. Tap contactless for metro/tram (40 CZK = 30 min).</div>
+    <div id="transit-host"></div>
+  </div>
+
+  <div class="plan-section" id="p-budget">
+    <h3>Budget — <span class="em">€1,111 all-in</span></h3>
+    <div class="intro">Mid-budget solo female international trip. 5–10% contingency baked in.</div>
+    <div class="budget-stats" id="budget-stats"></div>
+
+    <h4 style="font-family:'Fraunces',serif; font-size:1.25rem; margin: 2.5rem 0 1rem; color: var(--ink); font-weight:500;">Line items</h4>
+    <div class="table-scroll">
+      <table class="tbl" id="t-budget"><thead><tr><th>Day / cat.</th><th>Item</th><th>EUR</th><th>INR (~)</th><th>Notes</th></tr></thead><tbody></tbody></table>
+    </div>
+  </div>
+
+  <div class="plan-section" id="p-phrases">
+    <h3>Czech — <span class="em">phrases &amp; food vocab</span></h3>
+    <div class="intro">Pronunciation in monospaced italics. Screenshot for offline.</div>
+    <div id="phrases-host"></div>
+  </div>
+
+  <div class="plan-section" id="p-info">
+    <h3>Info — <span class="em">addresses, safety, emergencies</span></h3>
+    <div class="intro">Screenshot before landing. Numbers, addresses, ATMs, hospital, solo female safety.</div>
+    <div id="info-host"></div>
+  </div>
+
+  <div class="plan-section" id="p-pretrip">
+    <h3>Pre-trip — <span class="em">checklist</span></h3>
+    <div class="intro">Critical bookings, gaps to verify, admin, and Friday departure prep.</div>
+    <div id="pretrip-host"></div>
+  </div>
+
+  <div class="plan-section" id="p-tours">
+    <h3>Tour coverage — <span class="em">no duplicates</span></h3>
+    <div class="intro">What each booked tour actually covers, so you're not paying twice for the same site.</div>
+    <div class="table-scroll">
+      <table class="tbl" id="t-coverage"><thead></thead><tbody></tbody></table>
+    </div>
+    <div class="note" id="coverage-verdict" style="margin-top: 1.5rem;"></div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="signoff">na zdraví, Praha 🍻</div>
+  <p style="font-family:'Fraunces', serif; font-style:italic; font-size:0.95rem; color:var(--muted); margin: 0;">
+    See you in Florence on the 29th.
+  </p>
+  <div class="small">Built solo · Updated 23 May 2026</div>
+</footer>
+
+</main>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script>
+/* =====================================================================
+   PASSWORD GATE
+   ===================================================================== */
+const PASSWORD = "prague_2026";
+const gateEl = document.getElementById("gate");
+const contentEl = document.getElementById("content");
+const gateForm = document.getElementById("gateForm");
+const gatePass = document.getElementById("gatePass");
+const gateError = document.getElementById("gateError");
+
+function unlock() {
+  gateEl.classList.add("hidden");
+  contentEl.hidden = false;
+  try { localStorage.setItem("prague_unlocked", "1"); } catch (e) {}
+  setTimeout(initAllMaps, 80);
+}
+if (localStorage.getItem("prague_unlocked") === "1") {
+  unlock();
+} else {
+  setTimeout(() => gatePass && gatePass.focus(), 100);
+}
+gateForm.addEventListener("submit", (e) => {
+  e.preventDefault();
+  if (gatePass.value.trim().toLowerCase() === PASSWORD) unlock();
+  else { gateError.textContent = "Try again."; gatePass.value = ""; gatePass.focus(); }
+});
+
+/* =====================================================================
+   DATA — verified addresses (v5 spreadsheet)
+   ===================================================================== */
+
+const COORDS = {
+  // Hostel & transit
+  hostel: [50.0876, 14.4231],          // Týn Ungelt 6
+  prague_main_station: [50.0832, 14.4351],
+  airport: [50.1008, 14.2632],
+  smetana_embankment: [50.0844, 14.4129],
+  charles_bridge: [50.0865, 14.4114],
+  malostranska_metro: [50.0907, 14.4071],
+  klarov: [50.0903, 14.4128],
+  pohorelec: [50.0858, 14.3873],
+  powder_tower: [50.0876, 14.4283],
+  namesti_republiky: [50.0879, 14.4283],
+  mustek: [50.0838, 14.4239],
+  jiriho_z_podebrad: [50.0780, 14.4476],
+  hloubetin: [50.1071, 14.5081],
+  florenc: [50.0905, 14.4380],
+  krizikova: [50.0917, 14.4470],
+  john_lennon_wall: [50.0857, 14.4068],
+  strelecky_ostrov: [50.0814, 14.4108],
+  letenske_namesti: [50.1014, 14.4291],
+
+  // Eat
+  naplavka: [50.0747, 14.4108],
+  cafe_savoy: [50.0784, 14.4053],
+  grand_cafe_orient: [50.0871, 14.4242],
+  cafe_imperial: [50.0883, 14.4326],
+  cafe_louvre: [50.0834, 14.4180],
+  sisters_bistro: [50.0892, 14.4225],
+  mlejnice: [50.0866, 14.4218],
+  lokal_dlouha: [50.0905, 14.4243],
+  u_modre_kachnicky: [50.0824, 14.4046],
+  cafe_kaaba: [50.0790, 14.4400],
+  sansho: [50.0922, 14.4347],
+  eska: [50.0931, 14.4476],
+  kuchyn: [50.0905, 14.3987],
+  letna_beer_garden: [50.0985, 14.4179],
+  skautsky_institut: [50.0875, 14.4205],
+
+  // Sights
+  strahov_library: [50.0843, 14.3897],
+  prague_castle: [50.0905, 14.4006],
+  speculum_alchemiae: [50.0905, 14.4255],
+  prague_underground: [50.0866, 14.4187],
+
+  // Shop & bars
+  u_elektry: [50.1085, 14.4915],
+  manufaktura: [50.0858, 14.4170],
+  bohemian_retro: [50.0879, 14.4231],
+  lula_vintage: [50.0810, 14.4243],
+  palladium: [50.0890, 14.4283],
+  dm_palladium: [50.0890, 14.4283],
+  albert_palladium: [50.0890, 14.4283],
+  botanicus: [50.0879, 14.4234],
+  black_angels: [50.0875, 14.4214],
+  anonymous_shrink: [50.0832, 14.4216],   // ⚠ Jungmannova 11, Nové Město (corrected)
+
+  // Workspaces
+  opero: [50.0894, 14.4216],
+  locus_workspace: [50.0780, 14.4458],
+};
+
+function mapQ(loc) { return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(loc)}`; }
+
+function googleRouteUrl(day) {
+  const stops = [];
+  day.activities.forEach(a => {
+    if (!a.loc) return;
+    if (a.type === "WARN") return;
+    const prev = stops[stops.length - 1];
+    if (prev && prev === a.loc) return;
+    stops.push(a.loc);
+  });
+  if (stops.length < 2) return { url: null, count: 0 };
+  let waypoints = stops.slice(1, -1);
+  if (waypoints.length > 9) {
+    const step = waypoints.length / 9;
+    const trimmed = [];
+    for (let i = 0; i < 9; i++) trimmed.push(waypoints[Math.floor(i * step)]);
+    waypoints = trimmed;
+  }
+  const origin = encodeURIComponent(stops[0]);
+  const destination = encodeURIComponent(stops[stops.length - 1]);
+  const wp = waypoints.map(w => encodeURIComponent(w)).join("|");
+  let url = `https://www.google.com/maps/dir/?api=1&origin=${origin}&destination=${destination}&travelmode=walking`;
+  if (wp) url += `&waypoints=${wp}`;
+  return { url, count: stops.length };
+}
+
+const DAYS = [
+  {
+    n: 1,
+    date: "Sat 23 May",
+    weekday: "Saturday",
+    titleA: "The slow",
+    titleB: "arrival",
+    subtitle: "Náplavka, Strahov, Castle, speakeasy.",
+    weather: { hi: 21, lo: 11, cond: "Partly cloudy", rain: 15, sunrise: "05:12", sunset: "20:47" },
+    outfit: "<strong>Day:</strong> Walking shoes (~6 km cobblestones + tram). Layered top — by 11AM ~16°C, peaks 21°C by 3PM. Sun hat / sunglasses. Cash in daypack for Náplavka. <br><br><strong>Evening (Black Angel's 19:00):</strong> Smart-casual. Dress OR nice top + dark pants. <em>Closed-toe shoes — no sneakers, no flip-flops.</em> Small crossbody.",
+    postcard: "Late train, slow pancakes, and the castle floodlit across the river.",
+    highlightTag: "The Saturday move",
+    highlightTitle: "Tram 22 up the hill.",
+    highlightBody: "From Malostranská at 13:00, the 40 CZK tap covers the tram both ways — gets you to Pohořelec for Strahov and stays valid for the Castle Tour transfer. Five minutes of Prague's most cinematic ride for the cost of a single fare.",
+    mapCenter: [50.0875, 14.408],
+    mapZoom: 13,
+    activities: [
+      { t: "00:25", type: "MOVE", title: "Train arrival — Prague hl. nádraží", details: "RegioJet RJ 270. Bolt to hostel — open the app before stepping off.", cost: "€10", loc: "Prague hlavní nádraží", coords: COORDS.prague_main_station },
+      { t: "01:00", type: "REST", title: "Late check-in at Women's Only Hostel", details: "Room pre-booked from May 22 to guarantee 1AM entry. Sleep — pancakes are at 09:30.", cost: "—", loc: "Women's Only Hostel, Týn Ungelt 6, Prague 1", coords: COORDS.hostel },
+      { t: "09:30", type: "REST", title: "Wake — slow morning", details: "WOH free pancake breakfast. Cereals + coffee + tea + pancakes at the hostel kitchen.", cost: "FREE", loc: "Women's Only Hostel, Týn Ungelt 6, Prague 1", coords: COORDS.hostel },
+      { t: "10:30", type: "MOVE", title: "Leave hostel — slow morning honored ⏰", details: "Pack daypack with <strong>CASH</strong>. Náplavka is cash only — bring ~700 CZK.", cost: "—", loc: "Women's Only Hostel, Týn Ungelt 6, Prague 1", coords: COORDS.hostel },
+      { t: "10:45", type: "MOVE", title: "Walk south to Náplavka", details: "1.8 km / 22 min through Old Town to the riverside.", cost: "—", loc: "Smetana embankment, Prague 1", coords: COORDS.smetana_embankment },
+      { t: "11:10", type: "EAT", title: "Náplavka Farmers Market — graze lunch 🛒", details: "Browse + eat market food: Czech sausages (klobása) €3–4, fresh bread + cheese, kolache pastries, lángoš. <strong>Cash only.</strong> 1h30 leisurely.", cost: "€30", loc: "Náplavka, Smíchovská náplavka, Prague 5", coords: COORDS.naplavka },
+      { t: "12:40", type: "MOVE", title: "Walk west across Charles Bridge", details: "Daylight bridge crossing to Lesser Town. 15 min.", cost: "—", loc: "Charles Bridge, Prague 1", coords: COORDS.charles_bridge },
+      { t: "13:00", type: "MOVE", title: "Tram 22 ⚡ Malostranská → Pohořelec", details: "10 min ride UP the hill. Tap contactless <strong>40 CZK</strong> — covers the Castle Tour tram leg too.", cost: "€1.60", loc: "Tram 22 Malostranská stop, Prague 1", coords: COORDS.malostranska_metro },
+      { t: "13:15", type: "EXP", title: "Strahov Monastery Library 📚", details: "Pohořelec gate → 5 min walk to Strahov. <strong>€7.50 / 180 CZK.</strong> Theological + Philosophical Halls — doorway photos only. 60 min.", cost: "€8", loc: "Strahovská knihovna, Strahovské nádvoří 1, Prague 1", coords: COORDS.strahov_library },
+      { t: "14:15", type: "MOVE", title: "Walk DOWN through Castle district to Klárov", details: "15–20 min descent via Nerudova street. Beautiful in May.", cost: "—", loc: "Nerudova, Malá Strana, Prague 1", coords: [50.0883, 14.4011] },
+      { t: "14:50", type: "REST", title: "Arrive Malostranská / Klárov — 10 min buffer", details: "Tour meeting point. Coffee at any kiosk if needed.", cost: "—", loc: "Klárov, Malá Strana, Prague 1", coords: COORDS.klarov },
+      { t: "15:00", type: "TOUR", title: "100 Spires Castle Tour (BOOKED 3PM) 🚶", details: "<strong>⚠️ Meets at Klárov</strong> (not Old Town). Tour takes tram up — your 40 CZK is still valid. Look for the <strong>red umbrella with 100</strong>. 2h15min. Tip €12. Ends ~17:15 at Castle vineyards.", cost: "€12 tip", loc: "Klárov, Malá Strana, Prague 1", coords: COORDS.klarov },
+      { t: "17:15", type: "MOVE", title: "Walk DOWN through Lesser Town", details: "25 min descent to Charles Bridge — single descent for the day.", cost: "—", loc: "Karlova street, Prague 1", coords: [50.0857, 14.4170] },
+      { t: "18:00", type: "SHOP", title: "Manufaktura — Karlova 26 🛍️", details: "Iconic Czech beer cosmetics: shampoo + masks + bath foam. 30 min max.", cost: "€40", loc: "Manufaktura, Karlova 26, Prague 1", coords: COORDS.manufaktura },
+      { t: "18:30", type: "REST", title: "Hostel quick refresh", details: "Drop haul. Smart-casual for Black Angel's. <strong>No shorts / sportswear / flip-flops.</strong>", cost: "—", loc: "Women's Only Hostel, Týn Ungelt 6, Prague 1", coords: COORDS.hostel },
+      { t: "19:00", type: "PARTY", title: "Black Angel's Bar (BOOKED 7PM) 🍸", details: "Gothic cellar speakeasy under Hotel U Prince. <strong>NO PHOTOS rule strictly enforced.</strong> 2 hours, 1–2 cocktails max (€10–15 each).", cost: "€25", loc: "Black Angel's Bar, Staroměstské nám. 29, Prague 1", coords: COORDS.black_angels },
+      { t: "21:00", type: "EAT", title: "Late dinner — Mlejnice (walk-in)", details: "Chicken paprikash + bread dumplings + Pilsner. 3 min from hostel.", cost: "€16", loc: "Mlejnice, Kožná 14, Prague 1", coords: COORDS.mlejnice },
+      { t: "22:30", type: "EXP", title: "Charles Bridge night view 🌉", details: "5-min walk to Křižovnické náměstí. Castle floodlit. Stay hands-free.", cost: "FREE", loc: "Charles Bridge, Prague 1", coords: COORDS.charles_bridge },
+      { t: "23:00", type: "REST", title: "Sleep 💤", details: "Sunday's wake-up is <strong>07:30</strong> — U Elektry flea market opens 08:00.", cost: "—", loc: "Women's Only Hostel, Týn Ungelt 6, Prague 1", coords: COORDS.hostel }
+    ]
+  },
+  {
+    n: 2,
+    date: "Sun 24 May",
+    weekday: "Sunday",
+    titleA: "Flea hunt,",
+    titleB: "Kafka, vintage.",
+    subtitle: "Vysočany at 8AM. Lennon Wall by lunch.",
+    weather: { hi: 22, lo: 12, cond: "Mostly sunny", rain: 10, sunrise: "05:11", sunset: "20:48" },
+    outfit: "<strong>Flea market (08:30):</strong> Comfortable shoes — you'll dig through piles. Crossbody + foldable tote in daypack. <strong>Cash:</strong> bring 1,500–2,000 CZK — bargain to half opening price. <br><br><strong>Tour & vintage (11:15+):</strong> Layered top, cardigan for synagogues. Easy on/off layers for Bohemian Retro + Lula Vintage try-ons.",
+    postcard: "Soviet glass at sunrise, Kafka by noon, leather jacket by dusk.",
+    highlightTag: "Sunday's anchor",
+    highlightTitle: "U Elektry flea market.",
+    highlightBody: "Largest flea market in the Czech Republic. Vintage clothes, Bohemian glass, Soviet memorabilia, vinyl, jewelry. <strong>Entrance 20 CZK cash.</strong> Bargaining expected — halve the opening price. Free shuttle bus or tram 25 from Hloubětín metro.",
+    mapCenter: [50.0905, 14.4500],
+    mapZoom: 12,
+    activities: [
+      { t: "07:30", type: "REST", title: "Wake (earlier today)", details: "WOH breakfast quick. Coffee + pastry.", cost: "FREE", loc: "Women's Only Hostel, Týn Ungelt 6, Prague 1", coords: COORDS.hostel },
+      { t: "08:00", type: "MOVE", title: "Leave hostel + takeaway coffee", details: "Bring <strong>cash 1,500–2,000 CZK</strong> + tote bag for haul.", cost: "€3", loc: "Náměstí Republiky metro, Prague 1", coords: COORDS.namesti_republiky },
+      { t: "08:05", type: "MOVE", title: "Metro Line B → Hloubětín 🚇", details: "12 min ride. Tap contactless card.", cost: "€1.60", loc: "Hloubětín metro station, Prague 9", coords: COORDS.hloubetin },
+      { t: "08:20", type: "MOVE", title: "Shuttle bus OR tram 25 → U Elektry", details: "Free shuttle every 15–30 min from Hloubětín station exit.", cost: "—", loc: "U Elektry, Praha 9", coords: COORDS.u_elektry },
+      { t: "08:30", type: "SHOP", title: "U Elektry FLEA MARKET ⭐ 🛒", details: "Entrance <strong>20 CZK cash</strong>. Largest flea market in Czech Republic. Vintage clothes + Bohemian glass + Soviet memorabilia + vinyl + jewelry. <em>Bargain expected — halve the opening price.</em>", cost: "€40", loc: "U Elektry 821, Praha 9", coords: COORDS.u_elektry },
+      { t: "10:30", type: "MOVE", title: "Leave U Elektry → metro back to Old Town", details: "~30 min total transit. Tram 25 → metro B → Náměstí Republiky.", cost: "€1.60", loc: "Powder Tower, Prague 1", coords: COORDS.powder_tower },
+      { t: "11:00", type: "REST", title: "Back at Powder Tower — quick refresh", details: "Drop flea haul at hostel if heavy. Coffee top-up.", cost: "—", loc: "Women's Only Hostel, Týn Ungelt 6, Prague 1", coords: COORDS.hostel },
+      { t: "11:15", type: "TOUR", title: "100 Spires Kafka Tour ⚠️ CHANGED to 11:15AM 🚶", details: "<strong>Email tours-prague.eu</strong> to swap from 10:00 → 11:15. 2h45min. Ends ~14:00 at John Lennon Wall.", cost: "€13 tip", loc: "Powder Tower meeting point, Prague 1", coords: COORDS.powder_tower },
+      { t: "14:00", type: "EXP", title: "Tour ends — John Lennon Wall 🎵", details: "Photo opportunity. Quick stop before lunch dash.", cost: "—", loc: "John Lennon Wall, Velkopřevorské náměstí, Malá Strana", coords: COORDS.john_lennon_wall },
+      { t: "14:15", type: "MOVE", title: "Walk back across Charles Bridge to Sisters", details: "15 min walk back to Old Town side.", cost: "—", loc: "Charles Bridge, Prague 1", coords: COORDS.charles_bridge },
+      { t: "14:30", type: "EAT", title: "Quick lunch — Sisters Bistro", details: "<em>Tight 55 min</em> before Underground at 15:25. Chlebíčky platter — chicken / egg / salmon.", cost: "€13", loc: "Sisters Bistro, Dlouhá 39, Prague 1", coords: COORDS.sisters_bistro },
+      { t: "15:25", type: "EXP", title: "Prague Underground & Ghost Tour (BOOKED 3:25PM)", details: "90 min — Old Town Hall medieval underground + dungeon + alchemy mention. Ends ~16:55.", cost: "€28", loc: "Prague Underground, Malé Náměstí 459/11, Prague 1", coords: COORDS.prague_underground },
+      { t: "17:00", type: "SHOP", title: "Bohemian Retro Vintage 🛍️", details: "Týnská 7 — 2 min from hostel. Statement 70s/80s jacket or leather bag.", cost: "€35", loc: "Bohemian Retro, Týnská 7, Prague 1", coords: COORDS.bohemian_retro },
+      { t: "17:30", type: "SHOP", title: "Lula Vintage Prague 🛍️", details: "Vodičkova 17, 2nd floor — 18 min walk south. ⚠️ Verify Sunday hours before walking.", cost: "€25", loc: "Lula Vintage, Vodičkova 17, Prague 1", coords: COORDS.lula_vintage },
+      { t: "19:00", type: "MOVE", title: "Walk back to hostel", details: "Drop vintage haul.", cost: "—", loc: "Women's Only Hostel, Týn Ungelt 6, Prague 1", coords: COORDS.hostel },
+      { t: "19:30", type: "EAT", title: "Dinner — Mlejnice (walk-in)", details: "Chicken paprikash + bread dumplings. 3 min away.", cost: "€16", loc: "Mlejnice, Kožná 14, Prague 1", coords: COORDS.mlejnice },
+      { t: "22:00", type: "REST", title: "Sleep 💤", details: "Monday is the slow reflective day — sleep in until 09:00.", cost: "—", loc: "Women's Only Hostel, Týn Ungelt 6, Prague 1", coords: COORDS.hostel }
+    ]
+  },
+  {
+    n: 3,
+    date: "Mon 25 May",
+    weekday: "Monday",
+    titleA: "Brunch, reflect,",
+    titleB: "then a spree.",
+    subtitle: "Four bridge crossings. Shopping wrapped before dinner.",
+    weather: { hi: 20, lo: 11, cond: "Partly cloudy", rain: 30, sunrise: "05:09", sunset: "20:50" },
+    outfit: "<strong>Brunch & work (10:30 / 12:30):</strong> Smart-casual. Walking shoes for the bridge crossings. <br><br><strong>Shopping evening (17:15+):</strong> Comfortable — Palladium has 5 floors. Foldable tote + reusable bag in daypack. <br><br><strong>Eska Karlín (20:15):</strong> Casual-smart, modern industrial vibe. Light jacket for the metro back.",
+    postcard: "Lemon tart by morning, Skautský for the afternoon, Eska's sourdough by night.",
+    highlightTag: "All shopping wrapped",
+    highlightTitle: "The one-evening spree.",
+    highlightBody: "Palladium → DM Drogerie → Albert → Botanicus (next door to hostel) → drop bags → Eska in Karlín. Tuesday, Wednesday, Thursday become pure experiences with zero shopping pressure. Total damage: €152 worth of skincare, gifts, swimwear, and dinner.",
+    mapCenter: [50.087, 14.420],
+    mapZoom: 13,
+    activities: [
+      { t: "09:00", type: "REST", title: "Slow wake — reflective day ⭐", details: "No alarm. Sleep in.", cost: "—", loc: "Women's Only Hostel, Týn Ungelt 6, Prague 1", coords: COORDS.hostel },
+      { t: "09:30", type: "EAT", title: "WOH free breakfast + extra coffee", details: "Pancakes + cereals + coffee at the hostel kitchen.", cost: "FREE", loc: "Women's Only Hostel, Týn Ungelt 6, Prague 1", coords: COORDS.hostel },
+      { t: "10:00", type: "MOVE", title: "Walk over Charles Bridge to Lesser Town", details: "Daylight crossing #1 — 15 min.", cost: "—", loc: "Charles Bridge, Prague 1", coords: COORDS.charles_bridge },
+      { t: "10:30", type: "EAT", title: "Brunch — Café Savoy ⭐ MOVED from Sat", details: "Vítězná 5, Lesser Town. Belle Époque. <strong>Chicken supreme + famous lemon tart + cappuccino.</strong> ⚠️ Call/email Café Savoy to move reservation from Sat 14:00 → Mon 10:30.", cost: "€22", loc: "Café Savoy, Vítězná 5, Prague 5", coords: COORDS.cafe_savoy },
+      { t: "12:00", type: "MOVE", title: "Walk back across Charles Bridge", details: "Daylight crossing #2 — 15 min.", cost: "—", loc: "Charles Bridge, Prague 1", coords: COORDS.charles_bridge },
+      { t: "12:30", type: "WORK", title: "Skautský institut — all-day reflective work ⭐", details: "Old Town Square hidden courtyard café. Beautiful aesthetic. Quiet. <strong>Great WiFi.</strong> Settle for 4.5 hours of focused work + journaling. Multiple coffees + cake.", cost: "€10", loc: "Skautský institut, Staroměstské nám. 4, Prague 1", coords: COORDS.skautsky_institut },
+      { t: "17:00", type: "MOVE", title: "Wrap Skautský — head to Palladium", details: "5 min walk north to Náměstí Republiky.", cost: "—", loc: "Palladium Mall, Náměstí Republiky 1, Prague 1", coords: COORDS.palladium },
+      { t: "17:15", type: "SHOP", title: "Palladium Mall + DM Drogerie ⭐ 🛍️", details: "Tezenis (swim) + CCC (sandals) + Havlík Apothecary (Acne Miracle €20 + Beautiful Dame €31 for mom) + DM Drogerie (Balea + Indulona ×5 + Saloos rosehip).", cost: "€75", loc: "Palladium Mall, Náměstí Republiky 1, Prague 1", coords: COORDS.palladium },
+      { t: "18:30", type: "SHOP", title: "Albert Supermarket 🛍️", details: "Palladium basement. Pilsner cans, Becherovka minis, Studentská pečeť chocolates, Marlenka honey cake.", cost: "€25", loc: "Albert Supermarket, Palladium basement, Prague 1", coords: COORDS.albert_palladium },
+      { t: "19:15", type: "REST", title: "Drop bags + quick refresh at hostel", details: "Pack purchases into packing cubes.", cost: "—", loc: "Women's Only Hostel, Týn Ungelt 6, Prague 1", coords: COORDS.hostel },
+      { t: "19:30", type: "SHOP", title: "Botanicus 🛍️", details: "Týn courtyard — next door to hostel. Handmade soaps + balms + candles.", cost: "€30", loc: "Botanicus, Týnský dvůr 3, Prague 1", coords: COORDS.botanicus },
+      { t: "20:00", type: "MOVE", title: "Metro Florenc → Křižíkova to Karlín 🚇", details: "Line B, 2 stops. Or Bolt €5.", cost: "€2", loc: "Křižíkova metro station, Prague 8", coords: COORDS.krizikova },
+      { t: "20:15", type: "EAT", title: "Dinner — Eska Karlín ⭐ MOVED from Wed", details: "Modern Czech bakery + restaurant. <strong>Order: roast chicken + famous sourdough + Czech farmhouse wine.</strong>", cost: "€22", loc: "Eska, Pernerova 49, Karlín, Prague 8", coords: COORDS.eska },
+      { t: "22:30", type: "MOVE", title: "Metro / Bolt back to hostel", details: "~10 min.", cost: "€5", loc: "Women's Only Hostel, Týn Ungelt 6, Prague 1", coords: COORDS.hostel },
+      { t: "23:00", type: "REST", title: "Sleep 💤", details: "<em>All shopping wrapped — Tue/Wed/Thu pure experiences.</em>", cost: "—", loc: "Women's Only Hostel, Týn Ungelt 6, Prague 1", coords: COORDS.hostel }
+    ]
+  },
+  {
+    n: 4,
+    date: "Tue 26 May",
+    weekday: "Tuesday",
+    titleA: "Plants, sunset,",
+    titleB: "Rorschach.",
+    subtitle: "Locus in Vinohrady. Letná at golden hour. AnonymouS by night.",
+    weather: { hi: 23, lo: 13, cond: "Scattered afternoon showers", rain: 50, sunrise: "05:08", sunset: "20:51" },
+    outfit: "<strong>Day (Locus, 9:30):</strong> Work outfit. Small umbrella — 50% rain chance afternoon. Metro tap card. <br><br><strong>Letná (20:00):</strong> Light jacket — park bench gets breezy at sunset. <br><br><strong>AnonymouS Shrink's (22:00):</strong> Smart-casual. <em>Bar is now Jungmannova 11 in NEW TOWN</em> — not Malá Strana like before.",
+    postcard: "Plant-filled focus, Pilsner on the hill at 20:45, Rorschach cocktails after.",
+    highlightTag: "The real sunset",
+    highlightTitle: "Letná Park at 20:45.",
+    highlightBody: "Sunset hits at 20:45. Golden hour 20:00–20:45. Tram 8 or 14 from Florenc gets you up there. Pilsner from tap €2–3 + light snacks. Best Castle + Vltava view in Prague — and absolutely worth the early Sansho dinner to free up the timing.",
+    mapCenter: [50.090, 14.440],
+    mapZoom: 12,
+    activities: [
+      { t: "09:00", type: "EAT", title: "Grand Café Orient — takeaway ☕", details: "ONLY Cubist café in the world (Ovocný trh 19). Coffee + Czech pastry. Walk to Můstek metro after.", cost: "€5", loc: "Grand Café Orient, Ovocný trh 19, Prague 1", coords: COORDS.grand_cafe_orient },
+      { t: "09:30", type: "MOVE", title: "Metro Line A → Jiřího z Poděbrad 🚇", details: "Můstek → Jiřího z Poděbrad. 15 min. Tap 40 CZK.", cost: "€1.60", loc: "Jiřího z Poděbrad metro, Prague 3", coords: COORDS.jiriho_z_podebrad },
+      { t: "09:50", type: "WORK", title: "Locus Workspace — variety day ⭐ 💻", details: "Slezská 45, Vinohrady. Plant-filled cozy coworking. Different vibe from Opero. ⚠️ Verify Hubble HQ coverage OR day pass €15–20 via locusworkspace.com.", cost: "€20", loc: "Locus Workspace, Slezská 857/45, Vinohrady, Prague 3", coords: COORDS.locus_workspace },
+      { t: "12:30", type: "EAT", title: "Lunch — Café Kaaba", details: "Mánesova 20 — 8 min walk. Beautiful Czech café aesthetic. €12–18.", cost: "€15", loc: "Café Kaaba, Mánesova 20, Vinohrady, Prague 2", coords: COORDS.cafe_kaaba },
+      { t: "13:30", type: "WORK", title: "Back to Locus — afternoon work", details: "Plant-filled focus session.", cost: "—", loc: "Locus Workspace, Slezská 857/45, Vinohrady, Prague 3", coords: COORDS.locus_workspace },
+      { t: "16:30", type: "MOVE", title: "Wrap Locus → metro back to Old Town", details: "Jiřího z Poděbrad → Můstek (Line A, 8 min).", cost: "€1.60", loc: "Můstek metro, Prague 1", coords: COORDS.mustek },
+      { t: "17:00", type: "MOVE", title: "Walk Můstek → Sansho", details: "12 min walk through Old Town to Petrská quarter (north Old Town).", cost: "—", loc: "Sansho, Petrská 25, Prague 1", coords: COORDS.sansho },
+      { t: "17:30", type: "EAT", title: "Early dinner — Sansho ⚠️ MOVED to 17:30", details: "Pan-Asian fusion tasting plates. ⚠️ Email sansho.cz to move from 19:30 → 17:30. 2-hour meal — out by 19:30.", cost: "€30", loc: "Sansho, Petrská 25, Prague 1", coords: COORDS.sansho },
+      { t: "19:30", type: "MOVE", title: "Walk to Florenc → tram 8/14 to Letná 🚊", details: "5 min walk + 12 min tram via Štefánikův Bridge. <strong>NO BOLT</strong> — keep transit cheap.", cost: "€1.60", loc: "Letenské náměstí, Prague 7", coords: COORDS.letenske_namesti },
+      { t: "20:00", type: "EXP", title: "Letná Beer Garden — REAL SUNSET ⭐ 🍺", details: "Sunset 20:45. Golden hour 20:00–20:45. Pilsner from tap €2–3 + snacks. Best Castle + Vltava view in Prague.", cost: "€10", loc: "Letenské sady beer garden (Letenský zámeček), Prague 7", coords: COORDS.letna_beer_garden },
+      { t: "21:30", type: "MOVE", title: "Walk DOWN through Letná → cross bridge → Old Town", details: "25 min night walk via Mánesův Bridge into Old Town, then south to New Town.", cost: "—", loc: "Mánesův Bridge, Prague 1", coords: [50.0905, 14.4150] },
+      { t: "22:00", type: "PARTY", title: "AnonymouS Shrink's Office ⚠️ JUNGMANNOVA 11 (NEW TOWN) 🍸", details: "Hidden bar near Wenceslas Sq. Rorschach test → custom cocktail (~€10 each). <strong>⚠️ MUST RESERVE</strong> — call +420 608 911 884 or info@shrinksoffice.cz. <em>Not walk-in.</em>", cost: "€25", loc: "AnonymouS Shrink's Office, Jungmannova 11, Nové Město, Prague 1", coords: COORDS.anonymous_shrink },
+      { t: "23:30", type: "MOVE", title: "Walk back to hostel via Old Town", details: "Through Wenceslas Sq + Můstek + Old Town Sq. 10 min.", cost: "—", loc: "Women's Only Hostel, Týn Ungelt 6, Prague 1", coords: COORDS.hostel },
+      { t: "00:00", type: "REST", title: "Sleep 💤", details: "", cost: "—", loc: "Women's Only Hostel, Týn Ungelt 6, Prague 1", coords: COORDS.hostel }
+    ]
+  },
+  {
+    n: 5,
+    date: "Wed 27 May",
+    weekday: "Wednesday",
+    titleA: "Duck twice,",
+    titleB: "magic walk back.",
+    subtitle: "Lokál at noon. Modré Kachničky at dusk. Then the bridge at night.",
+    weather: { hi: 22, lo: 12, cond: "Sunny", rain: 15, sunrise: "05:07", sunset: "20:52" },
+    outfit: "<strong>Day (Opero, 10:30):</strong> Smart-casual — Opero is the most professional cowork of the week. <br><br><strong>U Modré Kachničky (18:30):</strong> The fanciest dinner — slightly elevated, light jacket. <br><br><strong>Magic walk (20:30):</strong> Comfortable shoes, layers. Phone for photos at Smetana embankment.",
+    postcard: "Duck on both shifts and a gas-lit bridge to walk home on.",
+    highlightTag: "The most magical hour",
+    highlightTitle: "Kampa → Charles Bridge at night.",
+    highlightBody: "After dinner in Malá Strana: walk via Kampa Island → Charles Bridge gas-lit at night (almost no crowds) → Smetana embankment for the Castle reflected on the Vltava → home through Old Town. 20–25 min. <em>Prague's single most magical experience — Mercure-level romantic.</em>",
+    mapCenter: [50.087, 14.413],
+    mapZoom: 14,
+    activities: [
+      { t: "09:00", type: "EAT", title: "Breakfast — Café Imperial", details: "Art Deco masterpiece. Imperial breakfast spread. Reserve via cafeimperial.cz (09:00).", cost: "€18", loc: "Café Imperial, Na Poříčí 15, Prague 1", coords: COORDS.cafe_imperial },
+      { t: "10:30", type: "WORK", title: "Opero work 💻", details: "Salvátorská 8 — 3 min from hostel. Mid-week grind.", cost: "—", loc: "Opero, Salvátorská 931/8, Prague 1", coords: COORDS.opero },
+      { t: "12:30", type: "EAT", title: "Lunch — Lokál Dlouhá (BOOKED Wed 12:30) 🦆", details: "Classic Czech tavern. <strong>Roast duck (kachna) + Pilsner from tank.</strong> 4 min walk from Opero.", cost: "€20", loc: "Lokál Dlouhá, Dlouhá 33, Prague 1", coords: COORDS.lokal_dlouha },
+      { t: "13:30", type: "WORK", title: "Back to Opero — afternoon work", details: "Final push before the magic evening.", cost: "—", loc: "Opero, Salvátorská 931/8, Prague 1", coords: COORDS.opero },
+      { t: "17:00", type: "MOVE", title: "Wrap Opero work", details: "Pack up.", cost: "—", loc: "Opero, Salvátorská 931/8, Prague 1", coords: COORDS.opero },
+      { t: "17:15", type: "REST", title: "Quick refresh at hostel", details: "5 min walk back. Light jacket on.", cost: "—", loc: "Women's Only Hostel, Týn Ungelt 6, Prague 1", coords: COORDS.hostel },
+      { t: "17:30", type: "MOVE", title: "Walk over Charles Bridge to Lesser Town", details: "Golden-hour crossing — 15 min.", cost: "—", loc: "Charles Bridge, Prague 1", coords: COORDS.charles_bridge },
+      { t: "18:30", type: "EAT", title: "Dinner — U Modré Kachničky ⭐ MOVED from Mon 🦆", details: "Nebovidská 6, Lesser Town. <strong>Order: Roast half-duck + red cabbage + bread dumplings + Moravian Tramin.</strong> Iconic Prague duck specialist. Reserve via modra-kachnicka.cz.", cost: "€28", loc: "U Modré Kachničky, Nebovidská 6, Malá Strana, Prague 1", coords: COORDS.u_modre_kachnicky },
+      { t: "20:30", type: "EXP", title: "Magic walk back ⭐🌉 (Kampa + Charles Bridge at NIGHT)", details: "Walk via Kampa Island → Charles Bridge gas-lit at night → Smetana embankment Castle reflection → Old Town. 20–25 min. <em>Prague's most magical experience.</em>", cost: "FREE", loc: "Smetana embankment, Prague 1", coords: COORDS.smetana_embankment },
+      { t: "21:00", type: "REST", title: "Hostel — wind down", details: "Tea, journal, early bed.", cost: "—", loc: "Women's Only Hostel, Týn Ungelt 6, Prague 1", coords: COORDS.hostel },
+      { t: "22:30", type: "REST", title: "Sleep 💤", details: "Mid-week reset complete.", cost: "—", loc: "Women's Only Hostel, Týn Ungelt 6, Prague 1", coords: COORDS.hostel }
+    ]
+  },
+  {
+    n: 6,
+    date: "Thu 28 May",
+    weekday: "Thursday",
+    titleA: "Final work,",
+    titleB: "Louvre, Castle, sleep.",
+    subtitle: "Tram 22 up the hill once more. Lights out at 21:00.",
+    weather: { hi: 19, lo: 10, cond: "Partly cloudy", rain: 35, sunrise: "05:06", sunset: "20:53" },
+    outfit: "<strong>Opero day (09:30):</strong> Smart-casual + layers — cooler day. Clear locker by 14:30. <br><br><strong>Café Louvre (15:00):</strong> Belle Époque setting — wear something photo-worthy. <br><br><strong>Kuchyň (18:00):</strong> Light jacket for the Castle terrace views. Pack already done; this is the goodbye dinner. <br><br><strong>21:00 SLEEP — hard cutoff.</strong> 4 alarms set 04:00–04:15.",
+    postcard: "Belle Époque coffee, lamb under the Castle, lights out at nine.",
+    highlightTag: "The farewell ride",
+    highlightTitle: "Tram 22 once more.",
+    highlightBody: "8 min walk from hostel to Národní třída → tram 22 → 18 min ride up to Pohořelec → 8 min downhill to Kuchyň. <em>No Bolt</em> — keep transit honest. The same tram that opened the week on Saturday closes it on Thursday. ⚠️ Call Kuchyň to push reservation from 17:30 → 18:00 (transit makes 17:30 tight).",
+    mapCenter: [50.092, 14.402],
+    mapZoom: 13,
+    activities: [
+      { t: "09:30", type: "WORK", title: "Opero work — FINAL DAY 💻", details: "Wrap by 14:30 sharp for Café Louvre 3PM booking. Clear locker. <strong>Take EVERYTHING.</strong>", cost: "—", loc: "Opero, Salvátorská 931/8, Prague 1", coords: COORDS.opero },
+      { t: "12:30", type: "EAT", title: "Lunch — McDonald's", details: "McVeggie + fries. Easy comfort, no time spent.", cost: "€8", loc: "McDonald's Wenceslas Square, Prague 1", coords: [50.0833, 14.4280] },
+      { t: "13:00", type: "WORK", title: "Back to Opero", details: "Final stretch.", cost: "—", loc: "Opero, Salvátorská 931/8, Prague 1", coords: COORDS.opero },
+      { t: "14:30", type: "WARN", title: "Wrap work EARLY — clear Opero locker", details: "Take everything. Don't leave a charger.", cost: "—", loc: "Opero, Salvátorská 931/8, Prague 1", coords: COORDS.opero },
+      { t: "15:00", type: "EAT", title: "Café Louvre (BOOKED Thu 3PM) ☕", details: "Belle Époque, 1902. Einstein + Kafka were regulars. <strong>Last cultural moment of the week.</strong> Coffee + lemon tart + people-watch.", cost: "€18", loc: "Café Louvre, Národní 22, Prague 1", coords: COORDS.cafe_louvre },
+      { t: "16:30", type: "MOVE", title: "Walk back to hostel", details: "Drop café haul.", cost: "—", loc: "Women's Only Hostel, Týn Ungelt 6, Prague 1", coords: COORDS.hostel },
+      { t: "16:45", type: "WARN", title: "🚨 START PACKING SUITCASE", details: "Italy mode pack. Wrap glass (Manufaktura + Botanicus + Becherovka + Pilsner cans) in clothes → CHECKED. Skincare <100ml → carry-on clear bag. Charge all devices.", cost: "—", loc: "Women's Only Hostel, Týn Ungelt 6, Prague 1", coords: COORDS.hostel },
+      { t: "17:15", type: "MOVE", title: "Walk hostel → Národní třída tram 22 stop", details: "8 min walk south. <strong>No Bolt</strong> — tram 22 is the move.", cost: "—", loc: "Národní třída tram stop, Prague 1", coords: [50.0820, 14.4191] },
+      { t: "17:23", type: "MOVE", title: "Tram 22 → Pohořelec (Castle area) 🚊", details: "Iconic Castle tram. 18 min ride. Tap 40 CZK contactless.", cost: "€1.60", loc: "Pohořelec tram stop, Prague 1", coords: COORDS.pohorelec },
+      { t: "17:45", type: "MOVE", title: "Walk Pohořelec → Kuchyň", details: "8 min downhill walk to Hradčanské nám. 1.", cost: "—", loc: "Kuchyň, Hradčanské nám. 1, Hradčany, Prague 1", coords: COORDS.kuchyn },
+      { t: "18:00", type: "EAT", title: "Dinner — Kuchyň (BOOKED — push to 18:00)", details: "<strong>Slow-roast lamb shank + celeriac purée + Tramin.</strong> Castle views. ⚠️ Call kuchyn.ambi.cz to push reservation 17:30 → 18:00 — tram timing makes 17:30 tight.", cost: "€22", loc: "Kuchyň, Hradčanské nám. 1, Hradčany, Prague 1", coords: COORDS.kuchyn },
+      { t: "19:30", type: "MOVE", title: "Walk Kuchyň → Pohořelec → tram 22 → hostel 🚊", details: "~30 min total. Or scenic Castle area walk down.", cost: "€1.60", loc: "Women's Only Hostel, Týn Ungelt 6, Prague 1", coords: COORDS.hostel },
+      { t: "20:00", type: "REST", title: "Back at hostel — final pack", details: "Suitcase locked. Travel outfit out. Daypack by door (passport, boarding pass, charger, water, snacks).", cost: "—", loc: "Women's Only Hostel, Týn Ungelt 6, Prague 1", coords: COORDS.hostel },
+      { t: "21:00", type: "REST", title: "💤 SLEEP — hard cutoff for early flight", details: "4 alarms set: 04:00, 04:05, 04:10, 04:15.", cost: "—", loc: "Women's Only Hostel, Týn Ungelt 6, Prague 1", coords: COORDS.hostel }
+    ]
+  },
+  {
+    n: 7,
+    date: "Fri 29 May",
+    weekday: "Friday",
+    titleA: "Volotea",
+    titleB: "to Florence.",
+    subtitle: "Four alarms. The Vltava in the rearview.",
+    weather: { hi: 18, lo: 9, cond: "Cloudy", rain: 20, sunrise: "05:05", sunset: "20:54" },
+    outfit: "<strong>Travel outfit (laid out Thu night):</strong> Comfy pants, slip-on shoes (security), layered tops. Prague 5AM is 9°C, Florence 10AM is 24°C. Light jacket. Daypack ready at hostel door.",
+    postcard: "Goodbye Bohemia. Hello Tuscany.",
+    highlightTag: "Final departure",
+    highlightTitle: "PRG Terminal 2.",
+    highlightBody: "Check-in opens 05:45. <strong>Carry-on 10kg STRICT</strong> — weigh before leaving hostel. Checked bag pre-paid. Volotea V71449 boards ~07:50, doors close 08:05. Florence arrival 09:55. Live-share flight tracking with bf.",
+    mapCenter: [50.095, 14.350],
+    mapZoom: 11,
+    activities: [
+      { t: "04:00", type: "WARN", title: "⏰ WAKE", details: "4 alarms. Get dressed. Travel outfit was laid out last night.", cost: "—", loc: "Women's Only Hostel, Týn Ungelt 6, Prague 1", coords: COORDS.hostel },
+      { t: "04:50", type: "MOVE", title: "Airport transfer 🚖", details: "Pre-booked czechtransfer.com. Driver to PRG Terminal 2. €25 fixed. Keycard ready to return at WOH lobby.", cost: "€25", loc: "Václav Havel Airport (PRG), Terminal 2", coords: COORDS.airport },
+      { t: "05:30", type: "MOVE", title: "Arrive PRG Terminal 2", details: "Check-in opens 05:45. Bag drop. <strong>Carry-on 10kg STRICT.</strong>", cost: "—", loc: "Václav Havel Airport (PRG), Terminal 2", coords: COORDS.airport },
+      { t: "08:20", type: "MOVE", title: "✈️ Volotea V71449 — PRG → FLR", details: "1h 35min flight to Florence.", cost: "—", loc: "Václav Havel Airport (PRG), Terminal 2", coords: COORDS.airport },
+      { t: "09:55", type: "EXP", title: "Italy reunion 🇮🇹", details: "Florence FLR arrival. Live flight tracking with bf.", cost: "—", loc: "Florence Airport (FLR), Italy", coords: [43.8100, 11.2051] }
+    ]
+  }
+];
+
+const BOOKINGS = [
+  ["Women's Only Hostel","May 22–29","Book from MAY 22 to guarantee 1AM check-in.","€240","urgent"],
+  ["Email hostel: confirm arrival","After booking","Train arrives 00:25 May 23. Check in ~01:00 AM.","free","urgent"],
+  ["Café Savoy — RESCHEDULE Sat 14:00 → Mon 10:30","Before trip","Email/call. \"Please move Sat May 23 14:00 → Mon May 25 10:30. Party of 1.\"","pay there","urgent"],
+  ["Kafka Tour — CHANGE Sun 10:00 → 11:15","May 24","Email tours-prague.eu — needed for U Elektry Sunday morning.","—","urgent"],
+  ["AnonymouS Shrink's Office — Tue 22:00","May 26","Call +420 608 911 884 / info@shrinksoffice.cz. Books weeks ahead.","€25","urgent"],
+  ["U Modré Kachničky — Wed 18:30 ⭐ MOVED","May 27","modra-kachnicka.cz — reserve Wed slot, Lesser Town.","€28","urgent"],
+  ["Lokál Dlouhá — Wed lunch 12:30 🦆","May 27","lokal-dlouha.ambi.cz — book Wed 12:30.","€20","urgent"],
+  ["Café Louvre — Thu 15:00","May 28","louvre.cz/en — book 3PM Thu (only weekday slot).","€18","urgent"],
+  ["100 Spires Castle Tour — Sat 15:00","May 23","freewalkingtour.com/prague — meets at Klárov.","tip €12","soon"],
+  ["Prague Underground Tour — Sun 15:25","May 24","prague-underground-tours.com","€28","soon"],
+  ["Eska Karlín — Mon 20:15 ⭐ MOVED","May 25","eska.ambi.cz","pay there","soon"],
+  ["Locus Workspace day pass — Tue","May 26","manager@locusworkspace.com OR Hubble HQ.","€15–20","soon"],
+  ["Airport Transfer — Fri 04:50","May 29","czechtransfer.com.","€25","soon"],
+  ["Verify Hubble HQ Opero credits","Before trip","Login Hubble app — 18 credits for 3 work days.","—","soon"],
+  ["Café Imperial Wed breakfast","May 27","cafeimperial.cz (09:00).","pay there","soft"],
+  ["Kuchyň Thu — push 17:30 → 18:00","May 28","kuchyn.ambi.cz — tram timing.","pay there","soft"],
+  ["Sansho Tue dinner 17:30","May 26","sansho.cz — moved from 19:30.","pay there","soft"],
+  ["Black Angel's Sat 19:00","May 23","Walk-in usually OK OR blackangelsbar.com.","drinks","soft"],
+  ["Klementinum (rain backup)","May 26","Walk-in OR klementinum.com — Mariánské nám. 5.","€10","soft"],
+  ["Speculum Alchemiae","Any day","Walk-in. Haštalská 1. 200 CZK CASH. Daily 10–18, last tour 17:30.","€8","done"],
+  ["Email Opero re locker","Before trip","recepce@opero.cz / +420 777 167 376.","—","soft"]
+];
+
+const RESTAURANTS = [
+  ["Café Savoy","CAFÉ","Mon brunch ⭐ MOVED","Chicken supreme + lemon tart. Belle Époque ceiling."],
+  ["Lokál Dlouhá","CZECH TAVERN ⭐","Wed lunch BOOKED","Roast duck + Pilsner from tank. 4 min from Opero."],
+  ["U Modré Kachničky","FANCY CZECH ⭐⭐","Wed dinner BOOKED","Nebovidská 6 Lesser Town. Roast half-duck + Tramin."],
+  ["Eska","MODERN CZECH","Mon dinner ⭐ MOVED","Karlín. Roast chicken + famous sourdough."],
+  ["Café Louvre","CAFÉ","Thu 3PM BOOKED","Belle Époque 1902. Einstein + Kafka regulars."],
+  ["Café Imperial","CAFÉ","Wed breakfast","Art Deco masterpiece. Imperial breakfast."],
+  ["Kuchyň","MODERN CZECH","Thu dinner BOOKED","Lamb shank + Castle views. Hradčanské nám."],
+  ["Sansho","ASIAN FUSION","Tue 17:30 ⚠️ MOVED","Pan-Asian tasting plates. Email to move from 19:30."],
+  ["Sisters Bistro","CZECH MODERN","Sun lunch / Work-day","Dlouhá 39. Chlebíčky platter €12–15."],
+  ["Mlejnice","CZECH TAVERN","Sat + Sun dinner","Kožná 14. Chicken paprikash + dumplings. 3 min from hostel."],
+  ["Skautský institut","WORK-CAFÉ","Mon all-day work","Hidden courtyard café on Old Town Sq."],
+  ["Café Kaaba","WORK-CAFÉ / BISTRO","Tue lunch","Mánesova 20 Vinohrady. €12–18."],
+  ["Grand Café Orient","CAFÉ","Tue morning","ONLY Cubist café in the world. Ovocný trh 19."],
+  ["Letná Park Beer Garden","BEER GARDEN","Tue 20:00 — REAL SUNSET","Letenský zámeček. Pilsner €2–3."],
+  ["McDonald's","FAST FOOD","Thu lunch","McVeggie + fries. Easy comfort."],
+  ["Lehká Hlava","VEGETARIAN ⭐","Backup lunch","Beautiful vegetarian. 7 min from Opero. €14–18."],
+  ["Maitrea","VEGETARIAN ⭐","Quick lunch near hostel","Veggie Czech-Indian. 2 min from hostel."],
+  ["Mistral Café","BISTRO","Backup work lunch","4 min from Opero. Soup+main+dessert €15–20."],
+  ["U Pinkasů","HISTORIC TAVERN","Work-day lunch alt","Founded 1843 — first Pilsner pub in Prague. €15–20."],
+  ["U Krále Brabantského","HISTORIC TAVERN","Work-day lunch alt","Oldest tavern in Prague (1375). €18–22."],
+  ["Bistro Proti Proudu","MODERN BISTRO","Work-day lunch alt","Truhlářská 3. Weekly menu €18–22."],
+  ["Manifesto Market Florenc","FOOD HALL ⭐","Quick lunch/dinner","Na Florenci 31. 15+ stalls €10–15."],
+  ["Naše Maso","QUICK BITE","Quick work lunch","Dlouhá 39. Grilled chicken sandwich €12–15."],
+  ["Bageterie Boulevard","QUICK BITE","Grab-and-go","Czech sandwich chain €5–8."],
+  ["Hroznová 2 (Sisters counter)","QUICK BITE","Grab-and-go","Pre-made chlebíčky €2–3 each."],
+  ["Trdelník street stand","STREET FOOD","Insta moment","Old Town Sq stands. Chimney cake €4–5."],
+  ["Soup Culture","QUICK BITE","Healthy quick","Soup + bread €6–8."],
+  ["Opero Bublina café","WORK CAFÉ","In-office","Quick salad / sandwich €8–12."],
+  ["Albert / Tesco pre-made","EMERGENCY","Grab-and-go","Pre-made chlebíčky / salads €4–6."],
+  ["WOH free breakfast","HOSTEL","Every morning","Cereals + coffee + tea + pancakes."]
+];
+
+const DISHES = [
+  ["MAINS ⭐","Kachna pečená","Roast duck — your safest meat","Lokál Dlouhá / U Modré Kachničky"],
+  ["MAINS ⭐","Kuřecí paprikáš","Chicken paprikash with cream + dumplings","Mlejnice"],
+  ["MAINS","Smažený sýr","Fried cheese (veg classic)","Any Czech tavern"],
+  ["MAINS","Halušky se zelím + kuře","Cabbage gnocchi with chicken","Lokál Dlouhá"],
+  ["MAINS","Chlebíčky platter","Open-faced sandwiches","Sisters Bistro"],
+  ["MAINS","Jehněčí kýta","Lamb shank","Kuchyň Thu"],
+  ["SOUPS","Houbová polévka","Creamy mushroom soup ✅ veg","Any starter"],
+  ["SOUPS","Kulajda","Mushroom + dill + potato + egg ✅ veg","Lehká Hlava"],
+  ["SOUPS","Bramborová polévka","Potato soup ✅ veg","Any tavern"],
+  ["SOUPS ⚠️","Česneková polévka","Garlic soup — ASK if bacon","Verify first"],
+  ["SOUPS ⚠️","Zelňačka","Sauerkraut soup — usually sausage","Verify first"],
+  ["SIDES","Bramborák","Crispy potato pancake","Most taverns"],
+  ["SIDES","Knedlíky","Bread dumplings (iconic)","Comes with most mains"],
+  ["SIDES","Pivní sýr","Beer cheese spread on bread","Tavern starter"],
+  ["DESSERTS ⭐","Medovník","Honey cake with cream (Marlenka brand)","Café Imperial / Albert"],
+  ["DESSERTS ⭐","Větrník","Caramel cream puff","Old Town bakeries"],
+  ["DESSERTS","Trdelník","Chimney cake with Nutella + ice cream","Old Town Sq stands"],
+  ["DESSERTS","Štrúdl","Apple strudel + vanilla cream","Café Savoy / Imperial"],
+  ["DESSERTS","Palačinky","Czech crepes","Many cafés"],
+  ["DESSERTS","Knedlíky s ovocem","Fruit dumplings + butter + sugar","Mlejnice / Lokál"],
+  ["DRINKS","Pilsner Urquell tankové","Tank-pulled Pilsner","Lokál / U Pinkasů"],
+  ["DRINKS","Kozel Černý","Dark Czech beer","Most pubs"],
+  ["DRINKS","Birell","Non-alc Czech beer","Most pubs"],
+  ["DRINKS","Tramín / Pálava","Moravian semi-sweet white wines","U Modré Kachničky / Kuchyň"],
+  ["DRINKS","Kofola","Czech cola alternative","Anywhere — try once"],
+  ["AVOID ❌","Svíčková","Beef sirloin in cream — BEEF","SKIP"],
+  ["AVOID ❌","Vepřo-knedlo-zelo","Pork + dumplings + cabbage","SKIP"],
+  ["AVOID ❌","Vepřové koleno","Pork knuckle","SKIP"],
+  ["AVOID ❌","Guláš","Goulash (usually beef)","Verify first"],
+  ["AVOID ❌","Tatarák","Raw beef tartare","SKIP"]
+];
+
+const SHOPPING = [
+  ["Cleanser","Balea MED Ultra Sensitive Cleansing Gel","DM Drogerie","€2","Holy grail for sensitive dry skin."],
+  ["Treatment (Acne)","Havlíkova přírodní apotéka Acne Miracle","Havlík @ Palladium","€20","Czech organic. Peat extract — treats without drying."],
+  ["Moisturizer","Balea MED Ultra Sensitive Intensive Cream","DM Drogerie","€3","Urea + allantoin. Non-comedogenic."],
+  ["Mom (50) Moisturizer","Havlík Beautiful Dame","Havlík @ Palladium","€31","Czech luxury organic. Rich, mature skin."],
+  ["Mom (50) Facial Oil","Saloos BIO Cold Pressed Rosehip","DM Drogerie","€8","Vit C + A — fades pigmentation naturally."],
+  ["Gifts — Hand Care","Indulona Original (Blue Tube)","DM Drogerie","€2","Iconic Czech. Cheap authentic bulk gift."],
+  ["Gifts — Skincare","Balea Vit C & Q10 Ampoules","DM Drogerie","€1–2","Glass capsules. Look expensive; zero space."],
+  ["Gifts — Bath & Body","Manufaktura Beer Shampoo & Bath Foam","Manufaktura","€8–10","Prague's famous export."],
+  ["Self — Vintage Fashion","Statement jacket OR leather bag","Bohemian Retro / Lula / U Elektry","€30–60","Soviet-era + 90s vintage you won't find in Italy."],
+  ["Self — Swimwear & Shoes","Bikini or sandals","Tezenis / CCC (Palladium)","€15–30","Affordable Italian chains. Sort before Italian coast."],
+  ["Gifts — Czech Snack","Studentská pečeť chocolate","Albert / Tesco","€2–3","Chunky bars with jellies + raisins + nuts."],
+  ["Gifts — Czech Alcohol","Becherovka (mini bottles)","Albert / Tesco","€4–5","Herbal liqueur. Minis for checked luggage."],
+  ["Gifts — Honey Cake","Marlenka medovník","Albert","€6–8","Iconic honey + cream layer cake."],
+  ["Self — Czech Pilsner","Pilsner cans (×4)","Albert","€8","Double-bag in checked luggage."]
+];
+
+const BUDGET = [
+  ["FIXED","Women's Only Hostel — 7 nights from May 22","€240","₹22,500","Extra night for safe arrival"],
+  ["FIXED","Airport Transfer Fri 04:50","€25","₹2,350","Pre-booked"],
+  ["SAT 23","Bolt from train station","€10","₹950","Open Bolt before arrival"],
+  ["SAT 23","Náplavka graze lunch (sausages + cheese + pastry)","€30","₹2,800","Cash only"],
+  ["SAT 23","Tram 22 Malostranská → Pohořelec","€2","₹160","Covers Castle Tour tram too"],
+  ["SAT 23","Strahov Library","€8","₹750","Theological + Philosophical halls"],
+  ["SAT 23","Castle Tour tip","€12","₹1,100","Pay-what-you-wish"],
+  ["SAT 23","Manufaktura beer cosmetics","€40","₹3,750","Czech iconic souvenir"],
+  ["SAT 23","Black Angel's (1–2 cocktails)","€25","₹2,350","Gothic speakeasy BOOKED 7PM"],
+  ["SAT 23","Late dinner Mlejnice","€16","₹1,500","Chicken paprikash"],
+  ["SUN 24","U Elektry flea market entry + haul","€40","₹3,750","Vintage + glass + Soviet"],
+  ["SUN 24","Metro to/from U Elektry","€3","₹280","2× contactless taps"],
+  ["SUN 24","Kafka Tour tip","€13","₹1,200","Pay-what-you-wish"],
+  ["SUN 24","Lunch Sisters Bistro","€13","₹1,200","Chlebíčky platter"],
+  ["SUN 24","Underground Tour","€28","₹2,600","3 sites in 90 min"],
+  ["SUN 24","Bohemian Retro vintage","€35","₹3,250","Statement piece"],
+  ["SUN 24","Lula Vintage","€25","₹2,350","Second vintage stop"],
+  ["SUN 24","Dinner Mlejnice","€16","₹1,500","Walk-in"],
+  ["MON 25","Brunch Café Savoy","€22","₹2,050","MOVED from Sat"],
+  ["MON 25","Skautský institut all-day work","€10","₹950","Multiple coffees + cake"],
+  ["MON 25","Palladium Mall + DM","€75","₹7,010","Tezenis + CCC + Havlík + DM"],
+  ["MON 25","Albert Supermarket gifts","€25","₹2,350","Pilsner + Becherovka + chocolates"],
+  ["MON 25","Botanicus herbal","€30","₹2,800","1 min from hostel"],
+  ["MON 25","Eska Karlín dinner","€22","₹2,050","MOVED from Wed"],
+  ["MON 25","Metro / Bolt to Karlín","€7","₹660","~10 min each way"],
+  ["TUE 26","Grand Café Orient coffee","€5","₹470","Pre-metro takeaway"],
+  ["TUE 26","Locus Workspace day pass","€20","₹1,870","Verify Hubble HQ first"],
+  ["TUE 26","Lunch Café Kaaba","€15","₹1,400","8 min walk from Locus"],
+  ["TUE 26","Metro Tue (2 rides + Letná tram)","€4","₹380","Contactless"],
+  ["TUE 26","Letná Beer Garden","€10","₹950","Pilsner + snacks"],
+  ["TUE 26","Early dinner Sansho","€30","₹2,800","Pan-Asian fusion"],
+  ["TUE 26","AnonymouS cocktails (Jungmannova 11)","€25","₹2,350","New Town RESERVATION"],
+  ["WED 27","Breakfast Café Imperial","€18","₹1,700","Art Deco"],
+  ["WED 27","Lokál Dlouhá lunch","€20","₹1,870","Duck + Pilsner"],
+  ["WED 27","U Modré Kachničky duck dinner","€28","₹2,620","Lesser Town iconic. Magic walk back."],
+  ["THU 28","McDonald's lunch","€8","₹750","Comfort"],
+  ["THU 28","Café Louvre","€18","₹1,700","Last cultural moment"],
+  ["THU 28","Tram 22 to Kuchyň","€2","₹160","Both ways"],
+  ["THU 28","Kuchyň early dinner","€22","₹2,050","Lamb + Castle views"],
+  ["EXTRAS","Opero Bublina coffees Tue/Wed/Thu","€20","₹1,850","~€6–7/day"],
+  ["EXTRAS","Fri airport breakfast","€12","₹1,100","PRG terminal"],
+  ["BUFFER","Contingency / surprises","€50","₹4,700","5–10% always"]
+];
+
+const BUDGET_DAILY = [
+  ["Sat 23 May","€143","₹13,380","Náplavka + Strahov + Castle + Manufaktura + speakeasy"],
+  ["Sun 24 May","€173","₹16,140","U Elektry + Kafka + Underground + vintage + Mlejnice"],
+  ["Mon 25 May","€191","₹17,920","Savoy brunch + Skautský + shopping spree + Eska"],
+  ["Tue 26 May","€113","₹10,560","Locus + Café Kaaba + early Sansho + Letná + AnonymouS"],
+  ["Wed 27 May","€66","₹6,190","Imperial + Lokál + Modré Kachničky + magic walk"],
+  ["Thu 28 May","€48","₹4,500","McDonald's + Louvre + Kuchyň"],
+  ["Fri 29 May","€25","₹2,350","Airport only"]
+];
+
+const PACK_GROUPS = [
+  { title: "Carry all week in daypack", items: [
+    "Passport + Indian visa + travel insurance card (printed)",
+    "Hostel keycard + WhatsApp emergency contacts",
+    "Phone + portable charger (10,000 mAh)",
+    "Universal adapter (Type E/F for EU plugs)",
+    "Cash €50–100 in CZK + €50 in EUR + cards",
+    "Reusable water bottle",
+    "Small umbrella (May Prague: ~30% rain probability)",
+    "Compeed blister plasters — ESSENTIAL (cobblestones, 38km week)",
+    "Hand sanitizer + tissues",
+    "Sunglasses + lip balm"
+  ]},
+  { title: "Tour + walking days (Sat + Sun + Tue eve)", items: [
+    "Comfortable walking shoes — NO new shoes",
+    "Sunscreen SPF 30+",
+    "Layered top (12–22°C swing)",
+    "Crossbody bag hands-free for tours",
+    "Camera / phone fully charged",
+    "Light cardigan for synagogues / churches"
+  ]},
+  { title: "Speakeasy bar nights (Sat + Tue)", items: [
+    "Smart-casual: dress OR nice top + dark pants",
+    "Closed-toe shoes (NO flip-flops, NO sneakers)",
+    "Small crossbody — NOT a day bag",
+    "Phone with hostel address pinned in Google Maps",
+    "⚠️ Black Angel's: NO PHOTOS rule strictly enforced",
+    "⚠️ AnonymouS: address changed — Jungmannova 11 NEW TOWN",
+    "⚠️ Cocktails €10–15 — 1–2 max per night",
+    "Cash €20–30 backup"
+  ]},
+  { title: "Work days (Mon–Thu)", items: [
+    "Laptop + charger",
+    "Noise-cancelling headphones (CRITICAL for Skautský Mon)",
+    "Smart-casual outfit (Opero is professional)",
+    "Notebook + pen for offline notes",
+    "Phone charger for desk",
+    "Lock for Opero personal locker (if not provided)",
+    "Refillable water bottle + thermos for hostel coffee"
+  ]},
+  { title: "Michelin-adjacent dinners (Mon / Wed / Thu)", items: [
+    "Smart-casual outfit — same as bar night",
+    "Light jacket (evenings cool to 12–15°C)",
+    "Small clutch / mini crossbody"
+  ]},
+  { title: "Shopping days (Sat + Sun + Mon)", items: [
+    "Foldable tote in daypack",
+    "Cash for Náplavka + U Elektry markets",
+    "Reusable bag for Albert supermarket",
+    "Empty packing cube ready for haul"
+  ]},
+  { title: "🚨 Thu night — airport departure prep", items: [
+    "Suitcase PACKED FULLY by Thu 19:00",
+    "Travel outfit LAID OUT for Friday morning",
+    "Airport daypack ready: passport, boarding pass on phone, charger, water, snacks",
+    "ALL devices charging overnight",
+    "4 alarms SET: 04:00, 04:05, 04:10, 04:15",
+    "Volotea boarding pass downloaded offline",
+    "Airport transfer email screenshot (driver name + plate)",
+    "Liquids <100ml in clear ziploc",
+    "Spare CZK cash: spend at airport OR exchange before security",
+    "Keycard ready to return at WOH lobby"
+  ]},
+  { title: "🛍️ Shopping-to-pack strategy", items: [
+    "Glass bottles → CHECKED bag, wrap in clothes",
+    "Skincare <100ml → carry-on clear bag",
+    "Vintage clothing → folded flat at bottom of suitcase",
+    "Chocolates → CHECKED (heat melts in carry-on)",
+    "Marlenka honey cake → checked, original packaging",
+    "Pilsner cans → checked, double-bag",
+    "Indulona tubes (×5) → distribute across luggage",
+    "⚠️ Italy ahead — don't over-pack from Prague"
+  ]},
+  { title: "💊 Medications & health", items: [
+    "Any prescription meds + copy of prescription",
+    "Painkillers (paracetamol / ibuprofen)",
+    "Period products (WOH provides tampons free)",
+    "Probiotics (if Czech food affects you)",
+    "Allergy meds if needed",
+    "Hand cream (Indulona!)"
+  ]}
+];
+
+const PHRASES = [
+  { title: "🗣️ Essential phrases", rows: [
+    ["Hello","Dobrý den","doh-bree den"],
+    ["Goodbye","Na shledanou","nah skleh-dah-no"],
+    ["Please","Prosím","pro-seem"],
+    ["Thank you","Děkuji","dye-koo-yee"],
+    ["Yes / No","Ano / Ne","ah-no / neh"],
+    ["Excuse me / Sorry","Pardon / Promiňte","par-don / pro-meen-tye"],
+    ["Do you speak English?","Mluvíte anglicky?","mloo-vee-teh ahn-glits-kee"],
+    ["I don't understand","Nerozumím","neh-roh-zoo-meem"],
+    ["How much is it?","Kolik to stojí?","koh-lik toh stoy-ee"],
+    ["Cheers!","Na zdraví!","nah zdrah-vee"],
+    ["Help!","Pomoc!","poh-mots"]
+  ]},
+  { title: "🍽️ Ordering food", rows: [
+    ["I would like…","Dal / Dala bych si…","dahl / dah-lah bikh see"],
+    ["Without meat","Bez masa","bez mah-sah"],
+    ["No beef","Bez hovězího","bez ho-vye-zee-ho"],
+    ["No pork","Bez vepřového","bez vep-rsho-vye-ho"],
+    ["Vegetarian, please","Vegetariánské, prosím","veh-geh-tah-ree-ahn-skeh pro-seem"],
+    ["The bill, please","Účet, prosím","oo-chet pro-seem"]
+  ]},
+  { title: "✅ Safe to order", rows: [
+    ["duck","kachna / kachní","Lokál Dlouhá, U Modré Kachničky"],
+    ["chicken","kuře / kuřecí","Mlejnice paprikash, Lokál schnitzel"],
+    ["lamb","jehněčí","Kuchyň Thu dinner"],
+    ["fish","ryba / rybí","Salmon at Sansho"],
+    ["fried cheese","smažený sýr","Any tavern"],
+    ["potato pancake","bramborák","Crispy Czech side"],
+    ["bread dumplings","knedlíky","Comes with everything"],
+    ["cabbage","zelí","Sauerkraut side"],
+    ["mushroom","houbová","Veg base"],
+    ["crepes / pancakes","palačinky","Sweet or savoury"]
+  ]},
+  { title: "❌ Avoid — beef / pork", rows: [
+    ["beef sirloin in cream","svíčková","Czech classic but BEEF — skip"],
+    ["beef","hovězí","Skip"],
+    ["pork + dumplings + cabbage","vepřo-knedlo-zelo","National dish but PORK"],
+    ["pork","vepřové","Skip"],
+    ["pork knuckle","vepřové koleno","Famous but PORK"],
+    ["pork sausage","klobása","Skip"],
+    ["bacon","slanina","Hidden in many sauces — ask"],
+    ["goulash (usually beef)","guláš","Verify first"],
+    ["beef tartare","tatarák","Raw beef — skip"],
+    ["hot dogs / sausages","párky","Usually pork — skip"]
+  ]},
+  { title: "🍺 Drinks", rows: [
+    ["beer","pivo","Pilsner Urquell from tank = best"],
+    ["wine","víno","Moravian: Tramín, Riesling, Pálava"],
+    ["water","voda","perlivá = sparkling, neperlivá = still"],
+    ["coffee","káva","turecká / espresso / latté"],
+    ["tea","čaj","—"],
+    ["herbal liqueur","Becherovka","Bittersweet, chilled"],
+    ["plum brandy","Slivovice","Strong, fruity"]
+  ]},
+  { title: "🧭 Directions", rows: [
+    ["Where is...?","Kde je...?","k-deh yeh"],
+    ["Left / Right","Vlevo / Vpravo","vleh-vo / vprah-vo"],
+    ["Straight ahead","Rovně","rov-nye"],
+    ["Toilet","Záchod / Toaleta","zah-khod / toh-ah-leh-tah"],
+    ["Bus stop","Zastávka","zah-stahv-kah"],
+    ["Metro","Metro","meh-tro"],
+    ["Train station","Nádraží","nah-drah-zhee"]
+  ]}
+];
+
+const INFO = [
+  { h: "🚨 Emergency", rows: [
+    ["Police","158", "emerg"],
+    ["Ambulance","155", "emerg"],
+    ["Fire","150", "emerg"],
+    ["European emergency (any)","112", "emerg"],
+    ["Indian Embassy Prague","+420 257 533 491 — Milady Horákové 60/93, Prague 7"]
+  ]},
+  { h: "🏠 Hostel", rows: [
+    ["Women's Only Hostel Prague","Týn Ungelt 6, Prague 1 (right behind Týn Church)"],
+    ["Booking dates","May 22 (Fri) – May 29 (Fri) = 7 nights"],
+    ["Arrival","Bolt from train station at 00:25 AM Sat ~ €10"]
+  ]},
+  { h: "💼 Coworking + work cafés", rows: [
+    ["Opero (Wed / Thu)","Salvátorská 931/8, Prague 1 (3 min walk)"],
+    ["Opero contact","+420 777 167 376 / recepce@opero.cz"],
+    ["Opero hours","Mon-Fri 8:00–20:00"],
+    ["Locus Workspace (Tue) ⭐","Slezská 857/45, Vinohrady — 5 min from Jiřího z Poděbrad metro"],
+    ["Locus contact","+420 735 773 125 / manager@locusworkspace.com"],
+    ["Locus hours","24/7 for members; Free Day 9–17"],
+    ["Skautský institut (Mon all-day)","Staroměstské nám. 4 (Old Town Sq courtyard)"]
+  ]},
+  { h: "🛍️ Key shopping addresses", rows: [
+    ["Náplavka Market (Sat)","Smíchovská náplavka — riverside south of Charles Bridge"],
+    ["U Elektry flea market (Sun)","U Elektry 821, Praha 9 — Vysočany"],
+    ["Manufaktura (Sat)","Karlova 26, Old Town"],
+    ["Bohemian Retro (Sun)","Týnská 7 (2 min from hostel)"],
+    ["Lula Vintage (Sun)","Vodičkova 17, 2nd floor (18 min walk)"],
+    ["Palladium Mall (Mon)","Náměstí Republiky 1 (5 floors)"],
+    ["Havlíkova přírodní apotéka","Inside Palladium Mall OR Jilská 7 flagship"],
+    ["Albert Supermarket","Palladium basement"],
+    ["Botanicus (Mon)","Týn courtyard (next door to hostel)"]
+  ]},
+  { h: "🍸 Bars", rows: [
+    ["Black Angel's Bar (Sat)","Staroměstské nám. 29 (under Hotel U Prince)"],
+    ["AnonymouS Shrink's Office (Tue) ⚠️ CHANGED","Jungmannova 23/11, Nové Město (NEW TOWN near Wenceslas Sq) — RESERVE"]
+  ]},
+  { h: "🚖 Airport transfer (Fri)", rows: [
+    ["Booking website","czechtransfer.com OR airportshuttle.cz"],
+    ["Pickup","04:50 AM at hostel lobby"],
+    ["Cost (pre-booked)","€25 fixed"],
+    ["Airport","Václav Havel Airport (PRG), Terminal 2 for Volotea"]
+  ]},
+  { h: "✈️ Flight", rows: [
+    ["Airline","Volotea V71449"],
+    ["Departure","08:20 Fri May 29 — PRG → Florence (FLR)"],
+    ["Arrival Florence","09:55 (1h 35min)"],
+    ["Check-in opens","05:45 AM Terminal 2"],
+    ["Bag policy","Checked bag pre-paid. Carry-on 10kg STRICT."]
+  ]},
+  { h: "🏥 Medical", rows: [
+    ["Closest hospital","Nemocnice na Františku — Na Františku 847/8 (4 min walk)"],
+    ["24-hour pharmacy","Lékárna U Anděla Strážce, Belgická 37"],
+    ["Travel insurance","Verify YOUR policy contact number"]
+  ]},
+  { h: "💳 Money", rows: [
+    ["Currency","Czech Koruna (CZK) — 1 EUR ≈ 25 CZK"],
+    ["Safe ATMs","Česká spořitelna, ČSOB, KB (avoid Euronet)"],
+    ["Cash to bring","€50–100 CZK for hostel, markets, tips, bars"],
+    ["Cards accepted","Everywhere central. Except Náplavka + U Elektry (CASH ONLY)"],
+    ["Tipping","10–15% restaurants, round up bars, €10–15 walking tour tip"]
+  ]},
+  { h: "🚇 Transport basics", rows: [
+    ["Metro / Tram / Bus single","30 CZK (~€1.20) for 30 min"],
+    ["24-hour pass","120 CZK (~€5) if 4+ rides in a day"],
+    ["Bolt","Open app — €5–12 within city. Only use 00:25 + 04:50."],
+    ["Buy tickets","Vending machines OR PID Lítačka app OR tap contactless"]
+  ]},
+  { h: "📞 Back home contacts", rows: [
+    ["Family India","2–3 contacts know hostel address + check-in confirmations"],
+    ["Boyfriend Florence","Volotea arrives FLR 09:55 — live flight tracking"],
+    ["Anthropic emergency","Italian colleague if work emergency Friday"]
+  ]},
+  { h: "🔐 Personal safety (solo female)", rows: [
+    ["At night","Stick to lit Old Town. Bolt > walking after midnight."],
+    ["Speakeasies","Both Black Angel's + AnonymouS are safe + reputable. Tell hostel mates if going alone."],
+    ["Pickpockets","Common around Charles Bridge + Old Town Sq. Cross-body bag closed."],
+    ["Drink safety","Never leave drink unattended. Order at bar, watch pour."]
+  ]}
+];
+
+const PRETRIP = [
+  { title: "🔴 Critical — do today / tomorrow", items: [
+    ["Book Women's Only Hostel from May 22 (7 nights)","Hostelworld or Booking.com. Request 8-bed attic OR private room."],
+    ["Email hostel: confirm 01:00 AM Sat arrival","Direct message via booking platform. Get response in writing."],
+    ["Reschedule Café Savoy → Mon 10:30 brunch","Email/call. Subject: Reservation change. Sat 14:00 → Mon 10:30, party of 1."],
+    ["Change Kafka Tour Sun 10:00 → 11:15","Email tours-prague.eu today."],
+    ["Reserve AnonymouS Shrink's Office Tue 22:00","Call +420 608 911 884 / info@shrinksoffice.cz. Books weeks ahead."],
+    ["Book airport transfer Fri 04:50","czechtransfer.com — €25 fixed."],
+    ["Verify Hubble HQ Opero access (Tue/Wed/Thu)","Login Hubble app — 18 credits for 3 work days."]
+  ]},
+  { title: "🟠 Book soon — next 48h", items: [
+    ["100 Spires Castle Tour Sat 15:00","freewalkingtour.com/prague — meets at Klárov."],
+    ["Prague Underground Tour Sun 15:25","prague-underground-tours.com — Malé Náměstí 459/11."],
+    ["Café Imperial Wed breakfast 09:00","cafeimperial.cz"],
+    ["Kuchyň Thu 18:00 (push from 17:30)","kuchyn.ambi.cz"],
+    ["Sansho Tue 17:30 (move from 19:30)","sansho.cz"],
+    ["Eska Karlín Mon 20:15","eska.ambi.cz"],
+    ["U Modré Kachničky Wed 18:30","modra-kachnicka.cz"],
+    ["Lokál Dlouhá Wed 12:30","lokal-dlouha.ambi.cz"],
+    ["Café Louvre Thu 15:00","louvre.cz/en"],
+    ["Black Angel's Sat 19:00 (or walk-in)","blackangelsbar.com"]
+  ]},
+  { title: "⚠️ Gaps to verify before leaving Budapest", items: [
+    ["Lula Vintage hours on Sunday","Vodičkova 17, 2nd floor — limited Sunday hours possible. Backup: extend Bohemian Retro time."],
+    ["Havlíkova store at Palladium","Verify brand has store inside. Backup: flagship Jilská 7."],
+    ["Skautský institut WiFi + laptop policy","Hidden courtyard café — verify wifi + permits laptop work all day."],
+    ["Klementinum Astronomical Tower last entry","Typically 17:30 — arrive 17:00."],
+    ["Black Angel's dress code","No shorts / sportswear / flip-flops."],
+    ["AnonymouS reservation confirmed","Jungmannova 11 Nové Město — RESERVATION REQUIRED."],
+    ["Opero personal locker for day pass","Email recepce@opero.cz — may need own lock."],
+    ["Volotea bag policy","Carry-on 10kg STRICT. Weigh before leaving hostel."]
+  ]},
+  { title: "📋 Admin — pre-trip logistics", items: [
+    ["Download Volotea app + boarding pass offline","Day before flight"],
+    ["Download Bolt app + add credit card","For 00:35 AM arrival ride"],
+    ["Download Google Maps offline area for Prague","For unreliable WiFi"],
+    ["Notify bank of Czech Republic travel","Avoid card freeze"],
+    ["Screenshot all booking confirmations","WOH, tours, restaurants, transfers"],
+    ["Share itinerary with 2 family members","Daily check-in plan"],
+    ["Share live location with bf for arrival night","WhatsApp live location 00:25–01:00 AM"],
+    ["Convert ~€100 to CZK before leaving Budapest","OR ATM at PRG arrival"],
+    ["Print backup copies","Passport, visa, insurance, hostel booking"]
+  ]},
+  { title: "✈️ Friday departure from Prague", items: [
+    ["Suitcase fully packed by Thu 19:00","Wrap fragile items in clothes"],
+    ["Travel outfit laid out Thu night","Comfy pants, layers, slip-on"],
+    ["Airport daypack ready at hostel door","Passport, phone, charger, water, snacks"],
+    ["4 alarms set 04:00–04:15","Phone + backup"],
+    ["Airport transfer confirmation screenshot","Driver name + plate"],
+    ["Hostel keycard ready to return","Drop at WOH lobby"],
+    ["Leave hostel by 05:00 sharp","Buffer for traffic"],
+    ["Volotea check-in 05:45 Terminal 2","Bag drop"],
+    ["Italian rail strike May 28–29 status","Should not affect Volotea but verify bf's Italy route"]
+  ]}
+];
+
+const COVERAGE_HEADERS = ["Site / experience", "Sat Castle", "Sun Kafka", "Sun Under", "Notes"];
+const COVERAGE_GROUPS = [
+  { title: "Castle / Hradčany district", rows: [
+    ["Prague Castle complex (exterior + grounds)","yes","","","Free tour covers grounds — interior tickets separate"],
+    ["St. Vitus Cathedral","yes","","","Tour shows exterior + brief interior"],
+    ["Old Royal Palace","yes","","","Exterior stop"],
+    ["Golden Lane","yes","","","Exterior view from above"],
+    ["Strahov Monastery + Library","warn","","","Tour passes by — you visit Library separately Sat 13:15 ✅"],
+    ["Hradčanské náměstí (Castle Square)","yes","","","Also dine here Thu evening at Kuchyň"]
+  ]},
+  { title: "Old Town + Jewish Quarter", rows: [
+    ["Old Town Square","","yes","","You live 3 min away"],
+    ["Astronomical Clock","","yes","","Hourly show"],
+    ["Týn Church","","yes","","Literally next to your hostel"],
+    ["Powder Gate / Tower","yes","yes","","Meeting point both tours"],
+    ["Charles Bridge","yes","yes","","Daylight + golden hour + lit at night — 5+ crossings total"],
+    ["Old-New Synagogue","","yes","","Exterior + Kafka context"],
+    ["Spanish Synagogue","","yes","","Exterior — interior €10 separate"],
+    ["Kafka birth house","","yes","",""],
+    ["Kafka apartments + school context","","yes","","Thorough coverage"]
+  ]},
+  { title: "Underground", rows: [
+    ["Old Town Hall medieval underground","","","yes","12th-century passages"],
+    ["Medieval dungeon + torture display","","","yes","Candle-lit"],
+    ["Alchemy mention","","","yes","~5 min within Sun tour"],
+    ["Speculum Alchemiae (full deep-dive)","","","","Walk-in option — Haštalská 1 — 30 min"],
+    ["Plague doctor / Golem stories","","","yes","Within underground"]
+  ]},
+  { title: "Not covered by any tour", rows: [
+    ["Petřín Hill viewpoint","no","no","no","Optional — afternoon window"],
+    ["Wenceslas Square deep history","no","no","no","You walk past Mon + Tue"],
+    ["Malá Strana deep walk","no","no","no","You pass through Sat Castle Tour"],
+    ["Letná Park sunset + beer garden","no","no","no","✅ Tue 20:00"],
+    ["John Lennon Wall","no","no","no","✅ Sun 14:00 (Kafka tour ends here)"],
+    ["Klementinum + Astronomical Tower","no","no","no","Rain backup — €10, 1 hr"]
+  ]}
+];
+const COVERAGE_VERDICT = "<strong>Verdict:</strong> Minimal overlap. Sun Underground mentions alchemy briefly (~5 min) vs. Mon Speculum is a separate 30-min deep-dive (walk-in only). Powder Gate is the meeting point for Sat + Sun tours but they head different directions. Charles Bridge crossed many times — that's a feature, not duplication. <strong>Free 30-min window?</strong> Klementinum Tower or Lennon Wall (already on the Sun route).";
+
+const TRANSIT = [
+  { day: "SAT", title: "Náplavka + Strahov + Castle day", km: "~6 km + tram", time: "90 min walk + tram", rows: [
+    ["leg","Hostel → Náplavka Market","1.8 km","22 min"],
+    ["leg","Náplavka → Charles Bridge → Malostranská","1.5 km","20 min"],
+    ["mode","Tram 22: Malostranská → Pohořelec","—","10 min"],
+    ["leg","Pohořelec → Strahov Library","300m","5 min"],
+    ["leg","Strahov → DOWN to Klárov","1.2 km","15–20 min descent"],
+    ["leg","Castle → Manufaktura (Karlova 26)","1.5 km","25 min downhill"],
+    ["leg","Manufaktura → Hostel","500m","7 min"],
+    ["leg","Black Angel's → Mlejnice → Bridge → Hostel","700m","10 min"]
+  ]},
+  { day: "SUN", title: "U Elektry flea trek + vintage day", km: "~9 km + metro", time: "110 min walk + transit", rows: [
+    ["leg","Hostel → Náměstí Republiky metro","400m","5 min"],
+    ["mode","Metro: Náměstí Republiky → Hloubětín","—","12 min"],
+    ["leg","Hloubětín → shuttle/tram 25 → U Elektry","—","10 min"],
+    ["leg","U Elektry browse","walking inside","2 hours"],
+    ["leg","U Elektry → metro back to Old Town","—","30 min total"],
+    ["leg","Powder Tower → Kafka Tour walking","~3 km","2h45min guided"],
+    ["leg","John Lennon Wall → Sisters Bistro","1.1 km","15 min"],
+    ["leg","Sisters → Underground meeting","500m","8 min"],
+    ["leg","Underground → Bohemian Retro","400m","5 min"],
+    ["leg","Bohemian Retro → Lula Vintage","1.5 km","18 min"],
+    ["leg","Lula → Hostel","1.5 km","18 min"],
+    ["leg","Hostel → Mlejnice","200m","3 min"]
+  ]},
+  { day: "MON", title: "Bridge day (4 crossings) + shopping cluster", km: "~6 km + 2 metro", time: "90 min walk", rows: [
+    ["leg","Hostel → Café Savoy via Bridge (DAYLIGHT 1)","1.8 km","22 min"],
+    ["leg","Café Savoy → Skautský via Bridge (DAYLIGHT 2)","1.8 km","22 min"],
+    ["leg","Skautský → Palladium Mall","500m","6 min"],
+    ["leg","Palladium → Hostel (drop bags)","500m","7 min"],
+    ["leg","Hostel → Botanicus (next door)","30m","30 sec"],
+    ["leg","Botanicus → Náměstí Republiky metro","400m","5 min"],
+    ["mode","Metro: Náměstí Republiky → Křižíkova","—","5 min"],
+    ["leg","Křižíkova → Eska Karlín","300m","4 min"],
+    ["mode","Metro: Karlín → Můstek → Hostel","~1km walk","15 min total"]
+  ]},
+  { day: "TUE", title: "Vinohrady + Letná sunset", km: "~7 km + transit", time: "110 min walk", rows: [
+    ["leg","Hostel → Grand Café Orient → Můstek","700m","10 min"],
+    ["mode","Metro Line A: Můstek → Jiřího z Poděbrad","—","8 min"],
+    ["leg","J z P → Locus Workspace","400m","5 min"],
+    ["leg","Locus → Café Kaaba lunch (Vinohrady)","600m","8 min"],
+    ["leg","Café Kaaba → Locus","600m","8 min"],
+    ["mode","Metro Line A: Locus → Můstek","~5 min walk","15 min"],
+    ["leg","Můstek → Sansho (Petrská 25)","900m","12 min"],
+    ["mode","Tram 8/14: Sansho → Florenc → Letná","~5 min walk + tram","20 min"],
+    ["leg","Letenské nám. → Beer Garden","400m","5 min"],
+    ["leg","Letná → Mánesův Bridge → Old Town","1.5 km","25 min night walk ⭐"],
+    ["leg","Old Town → AnonymouS (Jungmannova 11)","600m","8 min"],
+    ["leg","AnonymouS → Old Town Sq → Hostel","600m","10 min night"]
+  ]},
+  { day: "WED", title: "Old Town pure + magic walk", km: "~5 km", time: "70 min — ALL WALKING", rows: [
+    ["leg","Hostel → Café Imperial","600m","8 min"],
+    ["leg","Café Imperial → Opero","600m","8 min"],
+    ["leg","Opero → Lokál Dlouhá","300m","4 min"],
+    ["leg","Lokál → Opero","300m","4 min"],
+    ["leg","Opero → Hostel","250m","3 min"],
+    ["leg","Hostel → U Modré Kachničky via Charles Bridge","1.5 km","20 min"],
+    ["leg","U Modré → Kampa → Charles Bridge night → Old Town ⭐","1.5 km","25 min ⭐"]
+  ]},
+  { day: "THU", title: "Last day + tram 22 to Castle", km: "~5 km + 2 tram", time: "70 min walk", rows: [
+    ["leg","Hostel → coffee → Opero","500m","8 min"],
+    ["leg","Opero → McDonald's (Wenceslas Sq area)","700m","10 min"],
+    ["leg","McDonald's → Opero","700m","10 min"],
+    ["leg","Opero → Café Louvre (Národní 22)","750m","10 min"],
+    ["leg","Café Louvre → Hostel","750m","10 min"],
+    ["leg","Hostel → Národní třída tram 22 stop","600m","8 min"],
+    ["mode","Tram 22 → Pohořelec","—","18 min ride"],
+    ["leg","Pohořelec → Kuchyň (downhill)","500m","8 min"],
+    ["mode","Tram 22: Kuchyň → Pohořelec → Národní třída → Hostel","~1 km walk","30 min"]
+  ]},
+  { day: "FRI", title: "Departure", km: "0 km walking", time: "04:50 airport", rows: [
+    ["mode","Bolt (unavoidable — 4 AM with luggage)","28 km","35 min"]
+  ]}
+];
+
+/* =====================================================================
+   RENDER
+   ===================================================================== */
+
+function el(html) {
+  const t = document.createElement("template");
+  t.innerHTML = html.trim();
+  return t.content.firstChild;
+}
+function esc(s) {
+  return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+
+function renderDays() {
+  const host = document.getElementById("days-host");
+  DAYS.forEach((d, idx) => {
+    const stopsHtml = d.activities.map((a) => `
+      <div class="stop">
+        <div class="t">${a.t}</div>
+        <div class="b">
+          <div class="title">${a.title} <span class="badge ${a.type}">${a.type}</span></div>
+          <div class="details">${a.details}</div>
+          <div class="meta">
+            ${a.cost && a.cost !== "—" ? `<span class="cost">${a.cost}</span>` : ''}
+            ${a.loc ? `<a class="maplink" href="${mapQ(a.loc)}" target="_blank" rel="noopener">${esc(a.loc.split(",")[0])}</a>` : ''}
+          </div>
+        </div>
+      </div>
+    `).join("");
+
+    const r = googleRouteUrl(d);
+    const routeBtn = r.url ? `
+      <a class="route-btn" href="${r.url}" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+        <span>Open ${d.weekday}'s route in Google Maps</span>
+        <span class="stops">${r.count} stops</span>
+      </a>
+    ` : '';
+
+    const sectionHtml = `
+      <section class="day" id="day-${d.n}" data-day="${d.n}">
+        <div class="day-banner">
+          <div class="left">
+            <div class="crumb"><span class="dnum">No. ${String(d.n).padStart(2,'0')}</span>· ${esc(d.weekday)}</div>
+            <h2>${d.titleA} <span class="em">${d.titleB}</span></h2>
+            <div class="sub">${d.subtitle}</div>
+          </div>
+          <div class="right">
+            <div class="date">${esc(d.date)}</div>
+            <div>${d.weather.sunrise} — ${d.weather.sunset}</div>
+          </div>
+        </div>
+
+        <div class="day-grid">
+          <aside class="sidebar">
+            <div class="block">
+              <h4>Weather</h4>
+              <div class="weather-temps"><span class="hi">${d.weather.hi}°</span><span class="slash">/</span><span class="lo">${d.weather.lo}°C</span></div>
+              <div class="weather-cond">${d.weather.cond}</div>
+              <div class="weather-detail">Rain ${d.weather.rain}% · Sunrise ${d.weather.sunrise} · Sunset ${d.weather.sunset}</div>
+            </div>
+            <div class="block">
+              <h4>What to wear</h4>
+              <div class="outfit-body">${d.outfit}</div>
+            </div>
+            <div class="postcard">
+              <p>${d.postcard}</p>
+            </div>
+          </aside>
+
+          <div class="timeline-wrap">
+            <div class="timeline">${stopsHtml}</div>
+
+            <div class="highlight">
+              <div class="tag">${d.highlightTag}</div>
+              <h3>${d.highlightTitle}</h3>
+              <p>${d.highlightBody}</p>
+            </div>
+
+            <div class="map-wrap">
+              <h4>Route<span class="label">${esc(d.weekday)}'s walking map</span></h4>
+              <div class="leaflet-map" id="map-day-${d.n}"></div>
+              ${routeBtn}
+            </div>
+          </div>
+        </div>
+      </section>
+      ${idx < DAYS.length - 1 ? '<div class="day-divider">✦</div>' : ''}
+    `;
+    host.appendChild(el(sectionHtml));
+  });
+}
+
+function renderBookings() {
+  const tbody = document.querySelector("#t-bookings tbody");
+  const pillLabel = { urgent: "BOOK FIRST", soon: "BOOK SOON", soft: "SOFT", done: "DONE" };
+  BOOKINGS.forEach(([b, when, action, price, urgency]) => {
+    tbody.appendChild(el(`<tr>
+      <td><strong style="color:var(--ink);">${esc(b)}</strong></td>
+      <td>${esc(when)}</td>
+      <td>${esc(action)}</td>
+      <td class="price">${esc(price)}</td>
+      <td><span class="pill ${urgency}">${pillLabel[urgency]}</span></td>
+    </tr>`));
+  });
+}
+
+function renderRestaurants() {
+  const tbody = document.querySelector("#t-rest tbody");
+  RESTAURANTS.forEach(([n, t, w, o]) => {
+    tbody.appendChild(el(`<tr>
+      <td><strong style="color:var(--ink);">${esc(n)}</strong> <a class="maplink-inline" href="${mapQ(n + ' Prague')}" target="_blank" rel="noopener">↗</a></td>
+      <td>${esc(t)}</td>
+      <td>${esc(w)}</td>
+      <td>${esc(o)}</td>
+    </tr>`));
+  });
+  const dt = document.querySelector("#t-dishes tbody");
+  DISHES.forEach(([c, cz, en, w]) => {
+    dt.appendChild(el(`<tr>
+      <td>${esc(c)}</td>
+      <td><strong style="color:var(--ink);">${esc(cz)}</strong></td>
+      <td>${esc(en)}</td>
+      <td>${esc(w)}</td>
+    </tr>`));
+  });
+}
+
+function renderShopping() {
+  const tbody = document.querySelector("#t-shop tbody");
+  SHOPPING.forEach(([c, p, w, pr, y]) => {
+    tbody.appendChild(el(`<tr>
+      <td>${esc(c)}</td>
+      <td><strong style="color:var(--ink);">${esc(p)}</strong></td>
+      <td>${esc(w)} <a class="maplink-inline" href="${mapQ(w + ' Prague')}" target="_blank" rel="noopener">↗</a></td>
+      <td class="price">${esc(pr)}</td>
+      <td>${esc(y)}</td>
+    </tr>`));
+  });
+}
+
+function renderBudget() {
+  const bs = document.getElementById("budget-stats");
+  BUDGET_DAILY.forEach(([day, eur, inr]) => {
+    bs.appendChild(el(`<div class="bstat">
+      <div class="lbl">${esc(day)}</div>
+      <div class="num">${esc(eur)}</div>
+      <div class="inr">${esc(inr)}</div>
+    </div>`));
+  });
+  bs.appendChild(el(`<div class="bstat total">
+    <div class="lbl">Grand total</div>
+    <div class="num">€1,111</div>
+    <div class="inr">₹103,930</div>
+  </div>`));
+  const tbody = document.querySelector("#t-budget tbody");
+  BUDGET.forEach(([d, i, e, r, n]) => {
+    tbody.appendChild(el(`<tr>
+      <td><span class="pill soft">${esc(d)}</span></td>
+      <td>${esc(i)}</td>
+      <td class="price">${esc(e)}</td>
+      <td style="color:var(--muted); font-family: 'JetBrains Mono', monospace; font-size:0.8rem;">${esc(r)}</td>
+      <td style="font-size:0.82rem; color:var(--muted);">${esc(n)}</td>
+    </tr>`));
+  });
+}
+
+function renderPacking() {
+  const host = document.getElementById("packing-host");
+  PACK_GROUPS.forEach((g) => {
+    const items = g.items.map(it => `<li>${it}</li>`).join("");
+    host.appendChild(el(`<div>
+      <div class="checkgroup-title">${g.title}</div>
+      <ul class="checklist two-col">${items}</ul>
+    </div>`));
+  });
+}
+
+function renderTransit() {
+  const host = document.getElementById("transit-host");
+  TRANSIT.forEach((tx) => {
+    const rows = tx.rows.map(([mode, leg, dist, time]) => `
+      <div class="transit-row ${mode}">
+        <div class="leg">${esc(leg)}</div>
+        <div class="dist">${esc(dist)}</div>
+        <div class="time">${esc(time)}</div>
+      </div>`).join("");
+    host.appendChild(el(`<div class="transit-day">
+      <h4><span>${tx.day} — ${esc(tx.title)}</span><span class="km">${esc(tx.km)} · ${esc(tx.time)}</span></h4>
+      ${rows}
+    </div>`));
+  });
+}
+
+function renderPhrases() {
+  const host = document.getElementById("phrases-host");
+  PHRASES.forEach((block) => {
+    const rows = block.rows.map(([a, b, c]) => `<div class="phrase">
+      <div class="en">${esc(a)}</div>
+      <div class="cz">${esc(b)}</div>
+      <div class="pr">${esc(c)}</div>
+    </div>`).join("");
+    host.appendChild(el(`<div class="phrase-block"><h4>${block.title}</h4>${rows}</div>`));
+  });
+}
+
+function renderInfo() {
+  const host = document.getElementById("info-host");
+  INFO.forEach((s) => {
+    const rows = s.rows.map((r) => {
+      const [k, v, cls] = r;
+      const valCls = cls === "emerg" ? " emerg" : "";
+      return `<div class="info-row"><div class="k">${esc(k)}</div><div class="v${valCls}">${esc(v)}</div></div>`;
+    }).join("");
+    host.appendChild(el(`<div class="info-block"><h4>${s.h}</h4>${rows}</div>`));
+  });
+}
+
+function renderPretrip() {
+  const host = document.getElementById("pretrip-host");
+  PRETRIP.forEach((g) => {
+    const items = g.items.map(([t, sub]) => `<li><div><strong style="color:var(--ink);">${esc(t)}</strong>${sub ? `<div style="font-size:0.8rem; color: var(--muted); margin-top: 0.15rem;">${esc(sub)}</div>` : ''}</div></li>`).join("");
+    host.appendChild(el(`<div>
+      <div class="checkgroup-title">${g.title}</div>
+      <ul class="checklist">${items}</ul>
+    </div>`));
+  });
+}
+
+function renderCoverage() {
+  const thead = document.querySelector("#t-coverage thead");
+  thead.appendChild(el(`<tr>${COVERAGE_HEADERS.map(h => `<th>${esc(h)}</th>`).join("")}</tr>`));
+  const tbody = document.querySelector("#t-coverage tbody");
+  COVERAGE_GROUPS.forEach((g) => {
+    tbody.appendChild(el(`<tr class="grouphdr"><td colspan="${COVERAGE_HEADERS.length}">${esc(g.title)}</td></tr>`));
+    g.rows.forEach((r) => {
+      const cells = r.map((c, i) => {
+        if (i === 0) return `<td><strong style="color:var(--ink);">${esc(c)}</strong></td>`;
+        if (i === r.length - 1) return `<td style="font-size:0.82rem; color:var(--muted);">${esc(c)}</td>`;
+        if (c === "yes") return `<td class="coverage-cell yes">✓</td>`;
+        if (c === "no") return `<td class="coverage-cell no">·</td>`;
+        if (c === "warn") return `<td class="coverage-cell warn">⚠</td>`;
+        return `<td class="coverage-cell no">·</td>`;
+      }).join("");
+      tbody.appendChild(el(`<tr>${cells}</tr>`));
+    });
+  });
+  document.getElementById("coverage-verdict").innerHTML = COVERAGE_VERDICT;
+}
+
+/* =====================================================================
+   LEAFLET MAPS
+   ===================================================================== */
+function initAllMaps() {
+  if (typeof L === "undefined") return;
+  const dayColor = { 1:'#b85042', 2:'#c4923a', 3:'#5d6b50', 4:'#6b2c3a', 5:'#3d4a5c', 6:'#8a342a', 7:'#7a6a52' };
+  DAYS.forEach((d) => {
+    const tgt = document.getElementById(`map-day-${d.n}`);
+    if (!tgt || tgt.dataset.inited === "1") return;
+    tgt.dataset.inited = "1";
+    const map = L.map(tgt, { scrollWheelZoom: false, zoomControl: true }).setView(d.mapCenter, d.mapZoom);
+    L.tileLayer("https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png", {
+      attribution: '© <a href="https://www.openstreetmap.org/copyright">OSM</a> · <a href="https://carto.com/attributions">CARTO</a>',
+      maxZoom: 19
+    }).addTo(map);
+
+    const color = dayColor[d.n] || '#b85042';
+    const bounds = [];
+    const pinned = d.activities.filter(a => a.coords);
+    pinned.forEach((a, idx) => {
+      const num = idx + 1;
+      const icon = L.divIcon({
+        className: "stop-pin",
+        html: `<div style="background:${color};color:#fff;border-radius:50%;width:30px;height:30px;line-height:30px;text-align:center;font-family:'Fraunces',serif;font-weight:600;font-size:14px;box-shadow:0 2px 6px rgba(0,0,0,0.28);border:2px solid #fff;">${num}</div>`,
+        iconSize: [30, 30],
+        iconAnchor: [15, 15]
+      });
+      L.marker(a.coords, { icon }).addTo(map).bindPopup(
+        `<div style="font-family:'Inter',sans-serif; font-size:0.85rem; min-width:200px;">
+          <div style="font-size:0.66rem; letter-spacing:0.12em; color:${color}; font-weight:600; text-transform:uppercase;">${a.t} · ${a.type}</div>
+          <div style="font-family:'Fraunces',serif; font-weight:500; margin:0.25rem 0 0.35rem; color:#1a1410; font-size:0.95rem;">${a.title}</div>
+          ${a.loc ? `<a href="${mapQ(a.loc)}" target="_blank" rel="noopener" style="color:#8a342a; font-size:0.78rem; text-decoration:underline;">↗ Open in Google Maps</a>` : ''}
+        </div>`
+      );
+      bounds.push(a.coords);
+    });
+
+    if (bounds.length > 1) {
+      const line = L.polyline(bounds, { color, weight: 2.5, opacity: 0.55, dashArray: "5 6" });
+      line.addTo(map);
+      map.fitBounds(line.getBounds(), { padding: [40, 40] });
+    }
+    map.on("click", () => map.scrollWheelZoom.enable());
+    map.on("mouseout", () => map.scrollWheelZoom.disable());
+  });
+}
+
+/* =====================================================================
+   SCROLLSPY
+   ===================================================================== */
+function initScrollspy() {
+  const links = document.querySelectorAll(".topnav-links a, .plan-nav a");
+  const linkMap = new Map();
+  links.forEach(l => {
+    const id = l.getAttribute("href").slice(1);
+    const sec = document.getElementById(id);
+    if (sec) linkMap.set(sec, l);
+  });
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(en => {
+      if (en.isIntersecting) {
+        const link = linkMap.get(en.target);
+        if (link) {
+          if (link.parentElement.classList.contains("topnav-links")) {
+            document.querySelectorAll(".topnav-links a").forEach(l => l.classList.remove("active"));
+          } else if (link.parentElement.classList.contains("plan-nav")) {
+            document.querySelectorAll(".plan-nav a").forEach(l => l.classList.remove("active"));
+          }
+          link.classList.add("active");
+        }
+      }
+    });
+  }, { rootMargin: "-40% 0px -55% 0px", threshold: 0 });
+  linkMap.forEach((_, sec) => observer.observe(sec));
+}
+
+/* =====================================================================
+   BOOT
+   ===================================================================== */
+document.addEventListener("DOMContentLoaded", () => {
+  renderDays();
+  renderBookings();
+  renderRestaurants();
+  renderShopping();
+  renderBudget();
+  renderPacking();
+  renderTransit();
+  renderPhrases();
+  renderInfo();
+  renderPretrip();
+  renderCoverage();
+  initScrollspy();
+  if (!contentEl.hidden) setTimeout(initAllMaps, 80);
+});
+</script>
+</body>
+</html>
