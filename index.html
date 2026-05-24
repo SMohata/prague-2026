@@ -1311,7 +1311,7 @@
     <div class="hero-stat"><div class="num">17</div><div class="lbl">Meals out</div></div>
     <div class="hero-stat"><div class="num">3</div><div class="lbl">Coworking days</div></div>
     <div class="hero-stat"><div class="num">38<small style="font-size:0.7em;color:var(--muted);">km</small></div><div class="lbl">On foot</div></div>
-    <div class="hero-stat"><div class="num">€1,111</div><div class="lbl">All-in budget</div></div>
+    <div class="hero-stat"><div class="num">€1,044</div><div class="lbl">All-in budget</div></div>
   </div>
   <p class="hero-tagline">Bookended by a 00:25 train arrival and a 05:30 flight to Florence. Everything in between hand-paced — Saturdays slow, Sundays vintage, Mondays reflective, evenings golden.</p>
 </header>
@@ -1320,7 +1320,7 @@
   <div class="daystrip-label">— The Days —</div>
   <div class="daystrip">
     <a href="#day-1" class="daychip" data-day="1"><div class="n">01.</div><div class="day">Sat 23</div><div class="theme">Slow arrival</div></a>
-    <a href="#day-2" class="daychip" data-day="2"><div class="n">02.</div><div class="day">Sun 24</div><div class="theme">Flea &amp; Kafka</div></a>
+    <a href="#day-2" class="daychip" data-day="2"><div class="n">02.</div><div class="day">Sun 24</div><div class="theme">Kafka &amp; Vyšehrad sunset</div></a>
     <a href="#day-3" class="daychip" data-day="3"><div class="n">03.</div><div class="day">Mon 25</div><div class="theme">Reflection &amp; spree</div></a>
     <a href="#day-4" class="daychip" data-day="4"><div class="n">04.</div><div class="day">Tue 26</div><div class="theme">Locus &amp; Letná</div></a>
     <a href="#day-5" class="daychip" data-day="5"><div class="n">05.</div><div class="day">Wed 27</div><div class="theme">Duck &amp; magic walk</div></a>
@@ -1419,7 +1419,7 @@
   </div>
 
   <div class="plan-section" id="p-budget">
-    <h3>Budget — <span class="em">€1,111 all-in</span></h3>
+    <h3>Budget — <span class="em">€1,044 all-in</span></h3>
     <div class="intro">Mid-budget solo female international trip. 5–10% contingency baked in.</div>
     <div class="budget-stats" id="budget-stats"></div>
 
@@ -1559,6 +1559,17 @@ const COORDS = {
   // Workspaces
   opero: [50.0894, 14.4216],
   locus_workspace: [50.0780, 14.4458],
+
+  // Sunday additions
+  u_hrocha: [50.0876, 14.4055],
+  loretanska: [50.0892, 14.3956],
+  vysehrad_metro: [50.0641, 14.4308],
+  vysehrad_fortress: [50.0644, 14.4205],
+  vysehrad_casemates: [50.0635, 14.4198],
+  vysehrad_slavin: [50.0651, 14.4180],
+  vysehrad_basilica: [50.0648, 14.4187],
+  vysehrad_rotunda: [50.0647, 14.4203],
+  vysehrad_walls: [50.0636, 14.4178],
 };
 
 function mapQ(loc) { return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(loc)}`; }
@@ -1623,42 +1634,45 @@ const DAYS = [
       { t: "19:00", type: "PARTY", title: "Black Angel's Bar (BOOKED 7PM) 🍸", details: "Gothic cellar speakeasy under Hotel U Prince. <strong>NO PHOTOS rule strictly enforced.</strong> 2 hours, 1–2 cocktails max (€10–15 each).", cost: "€25", loc: "Black Angel's Bar, Staroměstské nám. 29, Prague 1", coords: COORDS.black_angels },
       { t: "21:00", type: "EAT", title: "Late dinner — Mlejnice (walk-in)", details: "Chicken paprikash + bread dumplings + Pilsner. 3 min from hostel.", cost: "€16", loc: "Mlejnice, Kožná 14, Prague 1", coords: COORDS.mlejnice },
       { t: "22:30", type: "EXP", title: "Charles Bridge night view 🌉", details: "5-min walk to Křižovnické náměstí. Castle floodlit. Stay hands-free.", cost: "FREE", loc: "Charles Bridge, Prague 1", coords: COORDS.charles_bridge },
-      { t: "23:00", type: "REST", title: "Sleep 💤", details: "Sunday's wake-up is <strong>07:30</strong> — U Elektry flea market opens 08:00.", cost: "—", loc: "Women's Only Hostel, Týn Ungelt 6, Prague 1", coords: COORDS.hostel }
+      { t: "23:00", type: "REST", title: "Sleep 💤", details: "Sunday's wake-up is 09:30 — Kafka Tour meets at 10:00.", cost: "—", loc: "Women's Only Hostel, Týn Ungelt 6, Prague 1", coords: COORDS.hostel }
     ]
   },
   {
     n: 2,
     date: "Sun 24 May",
     weekday: "Sunday",
-    titleA: "Flea hunt,",
-    titleB: "Kafka, vintage.",
-    subtitle: "Vysočany at 8AM. Lennon Wall by lunch.",
+    titleA: "Kafka, Strahov,",
+    titleB: "Vyšehrad sunset.",
+    subtitle: "Jewish Quarter at ten. Fortress walls by nine.",
     weather: { hi: 22, lo: 12, cond: "Mostly sunny", rain: 10, sunrise: "05:11", sunset: "20:48" },
-    outfit: "<strong>Flea market (08:30):</strong> Comfortable shoes — you'll dig through piles. Crossbody + foldable tote in daypack. <strong>Cash:</strong> bring 1,500–2,000 CZK — bargain to half opening price. <br><br><strong>Tour & vintage (11:15+):</strong> Layered top, cardigan for synagogues. Easy on/off layers for Bohemian Retro + Lula Vintage try-ons.",
-    postcard: "Soviet glass at sunrise, Kafka by noon, leather jacket by dusk.",
-    highlightTag: "Sunday's anchor",
-    highlightTitle: "U Elektry flea market.",
-    highlightBody: "Largest flea market in the Czech Republic. Vintage clothes, Bohemian glass, Soviet memorabilia, vinyl, jewelry. <strong>Entrance 20 CZK cash.</strong> Bargaining expected — halve the opening price. Free shuttle bus or tram 25 from Hloubětín metro.",
-    mapCenter: [50.0905, 14.4500],
-    mapZoom: 12,
+    outfit: "<strong>Tour day (10:00):</strong> Comfortable walking shoes — Kafka tour is 2h45 of walking on cobblestones. Layered top (12–22°C swing). Cardigan for the synagogues. Crossbody bag hands-free. <br><br><strong>Vyšehrad (16:45–21:30):</strong> Casemates are INDOOR — bring a light jacket for the cool tunnels and for the windy south-west walls at sunset. Cash for tickets (Casemates €7 + Basilica €5).",
+    postcard: "Kafka in the Old-New Synagogue, monastic library above the city, fortress walls at sundown.",
+    highlightTag: "The sunset",
+    highlightTitle: "Vyšehrad walls at 20:48.",
+    highlightBody: "Casemates close at 18:00 — do them first. Then a slow circuit: Slavín Cemetery → Basilica Sts Peter &amp; Paul → Rotunda → south-west walls by 20:00. Sunset hits at 20:48: the Vltava in golden hour with Charles Bridge silhouette and the Castle catching the last light. <em>Vyšehrad was skipped in v5 — now it's Sunday's centerpiece.</em>",
+    mapCenter: [50.0760, 14.4250],
+    mapZoom: 13,
     activities: [
-      { t: "07:30", type: "REST", title: "Wake (earlier today)", details: "WOH breakfast quick. Coffee + pastry.", cost: "FREE", loc: "Women's Only Hostel, Týn Ungelt 6, Prague 1", coords: COORDS.hostel },
-      { t: "08:00", type: "MOVE", title: "Leave hostel + takeaway coffee", details: "Bring <strong>cash 1,500–2,000 CZK</strong> + tote bag for haul.", cost: "€3", loc: "Náměstí Republiky metro, Prague 1", coords: COORDS.namesti_republiky },
-      { t: "08:05", type: "MOVE", title: "Metro Line B → Hloubětín 🚇", details: "12 min ride. Tap contactless card.", cost: "€1.60", loc: "Hloubětín metro station, Prague 9", coords: COORDS.hloubetin },
-      { t: "08:20", type: "MOVE", title: "Shuttle bus OR tram 25 → U Elektry", details: "Free shuttle every 15–30 min from Hloubětín station exit.", cost: "—", loc: "U Elektry, Praha 9", coords: COORDS.u_elektry },
-      { t: "08:30", type: "SHOP", title: "U Elektry FLEA MARKET ⭐ 🛒", details: "Entrance <strong>20 CZK cash</strong>. Largest flea market in Czech Republic. Vintage clothes + Bohemian glass + Soviet memorabilia + vinyl + jewelry. <em>Bargain expected — halve the opening price.</em>", cost: "€40", loc: "U Elektry 821, Praha 9", coords: COORDS.u_elektry },
-      { t: "10:30", type: "MOVE", title: "Leave U Elektry → metro back to Old Town", details: "~30 min total transit. Tram 25 → metro B → Náměstí Republiky.", cost: "€1.60", loc: "Powder Tower, Prague 1", coords: COORDS.powder_tower },
-      { t: "11:00", type: "REST", title: "Back at Powder Tower — quick refresh", details: "Drop flea haul at hostel if heavy. Coffee top-up.", cost: "—", loc: "Women's Only Hostel, Týn Ungelt 6, Prague 1", coords: COORDS.hostel },
-      { t: "11:15", type: "TOUR", title: "100 Spires Kafka Tour ⚠️ CHANGED to 11:15AM 🚶", details: "<strong>Email tours-prague.eu</strong> to swap from 10:00 → 11:15. 2h45min. Ends ~14:00 at John Lennon Wall.", cost: "€13 tip", loc: "Powder Tower meeting point, Prague 1", coords: COORDS.powder_tower },
-      { t: "14:00", type: "EXP", title: "Tour ends — John Lennon Wall 🎵", details: "Photo opportunity. Quick stop before lunch dash.", cost: "—", loc: "John Lennon Wall, Velkopřevorské náměstí, Malá Strana", coords: COORDS.john_lennon_wall },
-      { t: "14:15", type: "MOVE", title: "Walk back across Charles Bridge to Sisters", details: "15 min walk back to Old Town side.", cost: "—", loc: "Charles Bridge, Prague 1", coords: COORDS.charles_bridge },
-      { t: "14:30", type: "EAT", title: "Quick lunch — Sisters Bistro", details: "<em>Tight 55 min</em> before Underground at 15:25. Chlebíčky platter — chicken / egg / salmon.", cost: "€13", loc: "Sisters Bistro, Dlouhá 39, Prague 1", coords: COORDS.sisters_bistro },
-      { t: "15:25", type: "EXP", title: "Prague Underground & Ghost Tour (BOOKED 3:25PM)", details: "90 min — Old Town Hall medieval underground + dungeon + alchemy mention. Ends ~16:55.", cost: "€28", loc: "Prague Underground, Malé Náměstí 459/11, Prague 1", coords: COORDS.prague_underground },
-      { t: "17:00", type: "SHOP", title: "Bohemian Retro Vintage 🛍️", details: "Týnská 7 — 2 min from hostel. Statement 70s/80s jacket or leather bag.", cost: "€35", loc: "Bohemian Retro, Týnská 7, Prague 1", coords: COORDS.bohemian_retro },
-      { t: "17:30", type: "SHOP", title: "Lula Vintage Prague 🛍️", details: "Vodičkova 17, 2nd floor — 18 min walk south. ⚠️ Verify Sunday hours before walking.", cost: "€25", loc: "Lula Vintage, Vodičkova 17, Prague 1", coords: COORDS.lula_vintage },
-      { t: "19:00", type: "MOVE", title: "Walk back to hostel", details: "Drop vintage haul.", cost: "—", loc: "Women's Only Hostel, Týn Ungelt 6, Prague 1", coords: COORDS.hostel },
-      { t: "19:30", type: "EAT", title: "Dinner — Mlejnice (walk-in)", details: "Chicken paprikash + bread dumplings. 3 min away.", cost: "€16", loc: "Mlejnice, Kožná 14, Prague 1", coords: COORDS.mlejnice },
-      { t: "22:00", type: "REST", title: "Sleep 💤", details: "Monday is the slow reflective day — sleep in until 09:00.", cost: "—", loc: "Women's Only Hostel, Týn Ungelt 6, Prague 1", coords: COORDS.hostel }
+      { t: "09:30", type: "REST", title: "Slow wake + breakfast", details: "WOH free pancake breakfast at the hostel kitchen.", cost: "FREE", loc: "Women's Only Hostel, Týn Ungelt 6, Prague 1", coords: COORDS.hostel },
+      { t: "10:00", type: "TOUR", title: "100 Spires Kafka Tour (BOOKED 10AM) 🚶", details: "Jewish Quarter exteriors + Kafka birthplace + apartments. 2h45min. Ends ~12:45 at John Lennon Wall.", cost: "€13 tip", loc: "Powder Tower meeting point, Prague 1", coords: COORDS.powder_tower },
+      { t: "12:45", type: "EXP", title: "John Lennon Wall photos 🎵", details: "Tour ends here in Malá Strana. Quick photo stop before lunch.", cost: "—", loc: "John Lennon Wall, Velkopřevorské náměstí, Malá Strana, Prague 1", coords: COORDS.john_lennon_wall },
+      { t: "13:00", type: "EAT", title: "Lunch — U Hrocha 🍺 (Thunovská 10) ⭐", details: "Local dive bar in Lesser Town. <strong>Pilsner + smažený sýr</strong> OR chicken goulash (ask for chicken version). €10–12. 3 min walk from Lennon Wall.", cost: "€12", loc: "U Hrocha, Thunovská 10, Malá Strana, Prague 1", coords: COORDS.u_hrocha },
+      { t: "14:00", type: "MOVE", title: "Tram 22 Malostranská → Pohořelec 🚊 (15 min)", details: "Tap contactless 40 CZK. Up the hill to the Castle district.", cost: "€1.60", loc: "Tram 22 Malostranská stop, Prague 1", coords: COORDS.malostranska_metro },
+      { t: "14:15", type: "EXP", title: "Strahov Library 📚 — quick 45-min visit", details: "<strong>€7.50 / 180 CZK.</strong><br>• Theological Hall doorway photo (5 min)<br>• Cabinet of Curiosities walkthrough (10 min)<br>• Philosophical Hall doorway photo (5 min)<br>• Strahov codex display (5 min)", cost: "€8", loc: "Strahovská knihovna, Strahovské nádvoří 1, Prague 1", coords: COORDS.strahov_library },
+      { t: "14:55", type: "MOVE", title: "Walk down Loretánská to Lesser Town", details: "20 min descent through Hradčany. Beautiful in May.", cost: "—", loc: "Loretánská, Hradčany, Prague 1", coords: COORDS.loretanska },
+      { t: "15:30", type: "MOVE", title: "Cross Charles Bridge → Old Town", details: "Daylight crossing.", cost: "—", loc: "Charles Bridge, Prague 1", coords: COORDS.charles_bridge },
+      { t: "15:35", type: "SHOP", title: "Manufaktura (Karlova 26) 🛍️", details: "Iconic Czech beer cosmetics: shampoo + masks + bath foam. 30 min max.", cost: "€40", loc: "Manufaktura, Karlova 26, Prague 1", coords: COORDS.manufaktura },
+      { t: "16:10", type: "MOVE", title: "Walk to Můstek metro", details: "8 min through Old Town.", cost: "—", loc: "Můstek metro, Prague 1", coords: COORDS.mustek },
+      { t: "16:20", type: "MOVE", title: "Metro Line C → Vyšehrad 🚇 (15 min)", details: "Můstek → Muzeum → I.P.Pavlova → Vyšehrad. Tap 40 CZK.", cost: "€1.60", loc: "Vyšehrad metro station, Prague 4", coords: COORDS.vysehrad_metro },
+      { t: "16:40", type: "EXP", title: "Arrive Vyšehrad fortress 🏰", details: "5 min walk from metro to fortress entrance (Cihelná brána / Brick Gate).", cost: "—", loc: "Vyšehrad fortress (Cihelná brána), Prague 2", coords: COORDS.vysehrad_fortress },
+      { t: "16:45", type: "EXP", title: "Casemates 🔦 — €7, 1 hr (INDOOR, closes 18:00)", details: "Underground tunnels and gothic vault. <strong>Must do before 18:00.</strong> The big draw of Vyšehrad.", cost: "€7", loc: "Vyšehrad Casemates, Prague 2", coords: COORDS.vysehrad_casemates },
+      { t: "17:45", type: "EXP", title: "Slavín Cemetery ⚰️ + wandering", details: "Dvořák, Mucha, Smetana, Čapek graves. Atmospheric — leave time to wander.", cost: "—", loc: "Slavín, Vyšehrad cemetery, Prague 2", coords: COORDS.vysehrad_slavin },
+      { t: "18:30", type: "EXP", title: "Basilica Sts Peter &amp; Paul ⛪ — €5 (30 min)", details: "Neo-Gothic interior. Mucha-style stained glass.", cost: "€5", loc: "Basilica Saints Peter and Paul, Vyšehrad, Prague 2", coords: COORDS.vysehrad_basilica },
+      { t: "19:00", type: "EXP", title: "Rotunda of St. Martin + walls 🏛️", details: "11th-century Rotunda — oldest building in Prague. Walk the fortification walls.", cost: "—", loc: "Rotunda of St. Martin, Vyšehrad, Prague 2", coords: COORDS.vysehrad_rotunda },
+      { t: "20:00", type: "EXP", title: "Settle on south-west walls for sunset 🌅", details: "Best viewpoint in Prague. Light jacket — walls get breezy. Maybe a Pilsner from a kiosk.", cost: "—", loc: "Vyšehrad south-west walls, Prague 2", coords: COORDS.vysehrad_walls },
+      { t: "20:48", type: "EXP", title: "🌅 SUNSET ⭐⭐⭐", details: "Sun drops behind Charles Bridge silhouette. Castle in golden hour. <em>The single best view in Prague.</em>", cost: "—", loc: "Vyšehrad south-west walls, Prague 2", coords: COORDS.vysehrad_walls },
+      { t: "21:30", type: "MOVE", title: "Metro back to Old Town 🚇", details: "Line C Vyšehrad → Muzeum → Můstek. ~12 min.", cost: "€1.60", loc: "Vyšehrad metro station, Prague 4", coords: COORDS.vysehrad_metro },
+      { t: "22:00", type: "EAT", title: "Late dinner — Mlejnice (walk-in)", details: "Chicken paprikash + bread dumplings + Pilsner. 3 min from hostel.", cost: "€16", loc: "Mlejnice, Kožná 14, Prague 1", coords: COORDS.mlejnice }
     ]
   },
   {
@@ -1816,13 +1830,14 @@ const BOOKINGS = [
   ["Women's Only Hostel","May 22–29","Book from MAY 22 to guarantee 1AM check-in.","€240","urgent"],
   ["Email hostel: confirm arrival","After booking","Train arrives 00:25 May 23. Check in ~01:00 AM.","free","urgent"],
   ["Café Savoy — RESCHEDULE Sat 14:00 → Mon 10:30","Before trip","Email/call. \"Please move Sat May 23 14:00 → Mon May 25 10:30. Party of 1.\"","pay there","urgent"],
-  ["Kafka Tour — CHANGE Sun 10:00 → 11:15","May 24","Email tours-prague.eu — needed for U Elektry Sunday morning.","—","urgent"],
+  ["⚠️ Prague Underground Tour Sun 15:25 — CANCEL or RESCHEDULE","May 24","prague-underground-tours.com — no longer in Sunday plan (Vyšehrad replaces it). €28 paid — refund/reschedule before trip.","€28","urgent"],
   ["AnonymouS Shrink's Office — Tue 22:00","May 26","Call +420 608 911 884 / info@shrinksoffice.cz. Books weeks ahead.","€25","urgent"],
   ["U Modré Kachničky — Wed 18:30 ⭐ MOVED","May 27","modra-kachnicka.cz — reserve Wed slot, Lesser Town.","€28","urgent"],
   ["Lokál Dlouhá — Wed lunch 12:30 🦆","May 27","lokal-dlouha.ambi.cz — book Wed 12:30.","€20","urgent"],
   ["Café Louvre — Thu 15:00","May 28","louvre.cz/en — book 3PM Thu (only weekday slot).","€18","urgent"],
   ["100 Spires Castle Tour — Sat 15:00","May 23","freewalkingtour.com/prague — meets at Klárov.","tip €12","soon"],
-  ["Prague Underground Tour — Sun 15:25","May 24","prague-underground-tours.com","€28","soon"],
+  ["Vyšehrad Casemates — Sun 16:45","May 24","Walk-in only. €7 cash. Closes 18:00 strict.","€7","soon"],
+  ["Vyšehrad Basilica Sts Peter &amp; Paul — Sun 18:30","May 24","Walk-in. €5 cash.","€5","soft"],
   ["Eska Karlín — Mon 20:15 ⭐ MOVED","May 25","eska.ambi.cz","pay there","soon"],
   ["Locus Workspace day pass — Tue","May 26","manager@locusworkspace.com OR Hubble HQ.","€15–20","soon"],
   ["Airport Transfer — Fri 04:50","May 29","czechtransfer.com.","€25","soon"],
@@ -1845,7 +1860,8 @@ const RESTAURANTS = [
   ["Café Imperial","CAFÉ","Wed breakfast","Art Deco masterpiece. Imperial breakfast."],
   ["Kuchyň","MODERN CZECH","Thu dinner BOOKED","Lamb shank + Castle views. Hradčanské nám."],
   ["Sansho","ASIAN FUSION","Tue 17:30 ⚠️ MOVED","Pan-Asian tasting plates. Email to move from 19:30."],
-  ["Sisters Bistro","CZECH MODERN","Sun lunch / Work-day","Dlouhá 39. Chlebíčky platter €12–15."],
+  ["U Hrocha","HISTORIC TAVERN ⭐","Sun lunch","Thunovská 10 Lesser Town. Local dive bar. Pilsner + smažený sýr or chicken goulash. €10–12."],
+  ["Sisters Bistro","CZECH MODERN","Work-day lunch / backup","Dlouhá 39. Chlebíčky platter €12–15."],
   ["Mlejnice","CZECH TAVERN","Sat + Sun dinner","Kožná 14. Chicken paprikash + dumplings. 3 min from hostel."],
   ["Skautský institut","WORK-CAFÉ","Mon all-day work","Hidden courtyard café on Old Town Sq."],
   ["Café Kaaba","WORK-CAFÉ / BISTRO","Tue lunch","Mánesova 20 Vinohrady. €12–18."],
@@ -1911,7 +1927,7 @@ const SHOPPING = [
   ["Gifts — Hand Care","Indulona Original (Blue Tube)","DM Drogerie","€2","Iconic Czech. Cheap authentic bulk gift."],
   ["Gifts — Skincare","Balea Vit C & Q10 Ampoules","DM Drogerie","€1–2","Glass capsules. Look expensive; zero space."],
   ["Gifts — Bath & Body","Manufaktura Beer Shampoo & Bath Foam","Manufaktura","€8–10","Prague's famous export."],
-  ["Self — Vintage Fashion","Statement jacket OR leather bag","Bohemian Retro / Lula / U Elektry","€30–60","Soviet-era + 90s vintage you won't find in Italy."],
+  ["Self — Vintage Fashion (optional)","Statement jacket OR leather bag","Bohemian Retro Týnská 7 / Lula Vodičkova 17","€30–60","Not in current plan — pop in if Sun afternoon runs short."],
   ["Self — Swimwear & Shoes","Bikini or sandals","Tezenis / CCC (Palladium)","€15–30","Affordable Italian chains. Sort before Italian coast."],
   ["Gifts — Czech Snack","Studentská pečeť chocolate","Albert / Tesco","€2–3","Chunky bars with jellies + raisins + nuts."],
   ["Gifts — Czech Alcohol","Becherovka (mini bottles)","Albert / Tesco","€4–5","Herbal liqueur. Minis for checked luggage."],
@@ -1930,14 +1946,16 @@ const BUDGET = [
   ["SAT 23","Manufaktura beer cosmetics","€40","₹3,750","Czech iconic souvenir"],
   ["SAT 23","Black Angel's (1–2 cocktails)","€25","₹2,350","Gothic speakeasy BOOKED 7PM"],
   ["SAT 23","Late dinner Mlejnice","€16","₹1,500","Chicken paprikash"],
-  ["SUN 24","U Elektry flea market entry + haul","€40","₹3,750","Vintage + glass + Soviet"],
-  ["SUN 24","Metro to/from U Elektry","€3","₹280","2× contactless taps"],
   ["SUN 24","Kafka Tour tip","€13","₹1,200","Pay-what-you-wish"],
-  ["SUN 24","Lunch Sisters Bistro","€13","₹1,200","Chlebíčky platter"],
-  ["SUN 24","Underground Tour","€28","₹2,600","3 sites in 90 min"],
-  ["SUN 24","Bohemian Retro vintage","€35","₹3,250","Statement piece"],
-  ["SUN 24","Lula Vintage","€25","₹2,350","Second vintage stop"],
-  ["SUN 24","Dinner Mlejnice","€16","₹1,500","Walk-in"],
+  ["SUN 24","Lunch U Hrocha","€12","₹1,120","Local dive bar Lesser Town"],
+  ["SUN 24","Tram 22 Malostranská → Pohořelec","€1.60","₹150","Tap contactless"],
+  ["SUN 24","Strahov Library","€8","₹750","Theological + Philosophical halls"],
+  ["SUN 24","Manufaktura beer cosmetics","€40","₹3,750","Czech iconic souvenir"],
+  ["SUN 24","Metro to Vyšehrad","€1.60","₹150","Line C"],
+  ["SUN 24","Vyšehrad Casemates","€7","₹655","Underground tunnels — closes 18:00"],
+  ["SUN 24","Basilica Sts Peter &amp; Paul","€5","₹470","Neo-Gothic + Mucha-style glass"],
+  ["SUN 24","Metro back to Old Town","€1.60","₹150","Line C"],
+  ["SUN 24","Late dinner Mlejnice","€16","₹1,500","Chicken paprikash 22:00"],
   ["MON 25","Brunch Café Savoy","€22","₹2,050","MOVED from Sat"],
   ["MON 25","Skautský institut all-day work","€10","₹950","Multiple coffees + cake"],
   ["MON 25","Palladium Mall + DM","€75","₹7,010","Tezenis + CCC + Havlík + DM"],
@@ -1966,7 +1984,7 @@ const BUDGET = [
 
 const BUDGET_DAILY = [
   ["Sat 23 May","€143","₹13,380","Náplavka + Strahov + Castle + Manufaktura + speakeasy"],
-  ["Sun 24 May","€173","₹16,140","U Elektry + Kafka + Underground + vintage + Mlejnice"],
+  ["Sun 24 May","€106","₹9,910","Kafka + U Hrocha + Strahov + Manufaktura + Vyšehrad sunset + Mlejnice"],
   ["Mon 25 May","€191","₹17,920","Savoy brunch + Skautský + shopping spree + Eska"],
   ["Tue 26 May","€113","₹10,560","Locus + Café Kaaba + early Sansho + Letná + AnonymouS"],
   ["Wed 27 May","€66","₹6,190","Imperial + Lokál + Modré Kachničky + magic walk"],
@@ -2021,7 +2039,7 @@ const PACK_GROUPS = [
   ]},
   { title: "Shopping days (Sat + Sun + Mon)", items: [
     "Foldable tote in daypack",
-    "Cash for Náplavka + U Elektry markets",
+    "Cash for Náplavka market",
     "Reusable bag for Albert supermarket",
     "Empty packing cube ready for haul"
   ]},
@@ -2147,10 +2165,9 @@ const INFO = [
   ]},
   { h: "🛍️ Key shopping addresses", rows: [
     ["Náplavka Market (Sat)","Smíchovská náplavka — riverside south of Charles Bridge"],
-    ["U Elektry flea market (Sun)","U Elektry 821, Praha 9 — Vysočany"],
-    ["Manufaktura (Sat)","Karlova 26, Old Town"],
-    ["Bohemian Retro (Sun)","Týnská 7 (2 min from hostel)"],
-    ["Lula Vintage (Sun)","Vodičkova 17, 2nd floor (18 min walk)"],
+    ["Manufaktura (Sun)","Karlova 26, Old Town"],
+    ["Bohemian Retro (optional)","Týnská 7 (2 min from hostel)"],
+    ["Lula Vintage (optional)","Vodičkova 17, 2nd floor (18 min walk)"],
     ["Palladium Mall (Mon)","Náměstí Republiky 1 (5 floors)"],
     ["Havlíkova přírodní apotéka","Inside Palladium Mall OR Jilská 7 flagship"],
     ["Albert Supermarket","Palladium basement"],
@@ -2182,7 +2199,7 @@ const INFO = [
     ["Currency","Czech Koruna (CZK) — 1 EUR ≈ 25 CZK"],
     ["Safe ATMs","Česká spořitelna, ČSOB, KB (avoid Euronet)"],
     ["Cash to bring","€50–100 CZK for hostel, markets, tips, bars"],
-    ["Cards accepted","Everywhere central. Except Náplavka + U Elektry (CASH ONLY)"],
+    ["Cards accepted","Everywhere central. Except Náplavka market (CASH ONLY)"],
     ["Tipping","10–15% restaurants, round up bars, €10–15 walking tour tip"]
   ]},
   { h: "🚇 Transport basics", rows: [
@@ -2209,14 +2226,14 @@ const PRETRIP = [
     ["Book Women's Only Hostel from May 22 (7 nights)","Hostelworld or Booking.com. Request 8-bed attic OR private room."],
     ["Email hostel: confirm 01:00 AM Sat arrival","Direct message via booking platform. Get response in writing."],
     ["Reschedule Café Savoy → Mon 10:30 brunch","Email/call. Subject: Reservation change. Sat 14:00 → Mon 10:30, party of 1."],
-    ["Change Kafka Tour Sun 10:00 → 11:15","Email tours-prague.eu today."],
+    ["⚠️ Cancel Prague Underground Tour (Sun 15:25) — Vyšehrad replaces it","prague-underground-tours.com — €28 paid. Request refund or reschedule."],
     ["Reserve AnonymouS Shrink's Office Tue 22:00","Call +420 608 911 884 / info@shrinksoffice.cz. Books weeks ahead."],
     ["Book airport transfer Fri 04:50","czechtransfer.com — €25 fixed."],
     ["Verify Hubble HQ Opero access (Tue/Wed/Thu)","Login Hubble app — 18 credits for 3 work days."]
   ]},
   { title: "🟠 Book soon — next 48h", items: [
     ["100 Spires Castle Tour Sat 15:00","freewalkingtour.com/prague — meets at Klárov."],
-    ["Prague Underground Tour Sun 15:25","prague-underground-tours.com — Malé Náměstí 459/11."],
+    ["Vyšehrad Casemates Sun 16:45","Walk-in. €7 cash. Closes 18:00 strict — do first."],
     ["Café Imperial Wed breakfast 09:00","cafeimperial.cz"],
     ["Kuchyň Thu 18:00 (push from 17:30)","kuchyn.ambi.cz"],
     ["Sansho Tue 17:30 (move from 19:30)","sansho.cz"],
@@ -2227,7 +2244,7 @@ const PRETRIP = [
     ["Black Angel's Sat 19:00 (or walk-in)","blackangelsbar.com"]
   ]},
   { title: "⚠️ Gaps to verify before leaving Budapest", items: [
-    ["Lula Vintage hours on Sunday","Vodičkova 17, 2nd floor — limited Sunday hours possible. Backup: extend Bohemian Retro time."],
+    ["Vyšehrad Casemates last entry","Closes 18:00 strict — arrive by 16:45 to fit the 1hr visit."],
     ["Havlíkova store at Palladium","Verify brand has store inside. Backup: flagship Jilská 7."],
     ["Skautský institut WiFi + laptop policy","Hidden courtyard café — verify wifi + permits laptop work all day."],
     ["Klementinum Astronomical Tower last entry","Typically 17:30 — arrive 17:00."],
@@ -2260,14 +2277,14 @@ const PRETRIP = [
   ]}
 ];
 
-const COVERAGE_HEADERS = ["Site / experience", "Sat Castle", "Sun Kafka", "Sun Under", "Notes"];
+const COVERAGE_HEADERS = ["Site / experience", "Sat Castle", "Sun Kafka", "Sun Vyšehrad", "Notes"];
 const COVERAGE_GROUPS = [
   { title: "Castle / Hradčany district", rows: [
     ["Prague Castle complex (exterior + grounds)","yes","","","Free tour covers grounds — interior tickets separate"],
     ["St. Vitus Cathedral","yes","","","Tour shows exterior + brief interior"],
     ["Old Royal Palace","yes","","","Exterior stop"],
     ["Golden Lane","yes","","","Exterior view from above"],
-    ["Strahov Monastery + Library","warn","","","Tour passes by — you visit Library separately Sat 13:15 ✅"],
+    ["Strahov Monastery + Library","warn","yes","","Tour passes by — visited separately Sun 14:15 ✅"],
     ["Hradčanské náměstí (Castle Square)","yes","","","Also dine here Thu evening at Kuchyň"]
   ]},
   { title: "Old Town + Jewish Quarter", rows: [
@@ -2279,25 +2296,29 @@ const COVERAGE_GROUPS = [
     ["Old-New Synagogue","","yes","","Exterior + Kafka context"],
     ["Spanish Synagogue","","yes","","Exterior — interior €10 separate"],
     ["Kafka birth house","","yes","",""],
-    ["Kafka apartments + school context","","yes","","Thorough coverage"]
+    ["Kafka apartments + school context","","yes","","Thorough coverage"],
+    ["John Lennon Wall","","yes","","Sun 12:45 — Kafka tour ends here"]
   ]},
-  { title: "Underground", rows: [
-    ["Old Town Hall medieval underground","","","yes","12th-century passages"],
-    ["Medieval dungeon + torture display","","","yes","Candle-lit"],
-    ["Alchemy mention","","","yes","~5 min within Sun tour"],
-    ["Speculum Alchemiae (full deep-dive)","","","","Walk-in option — Haštalská 1 — 30 min"],
-    ["Plague doctor / Golem stories","","","yes","Within underground"]
+  { title: "Vyšehrad complex ✦ Sun afternoon", rows: [
+    ["Vyšehrad Casemates (indoor, €7)","","","yes","Sun 16:45 — closes 18:00, do first"],
+    ["Slavín Cemetery (Dvořák, Mucha, Smetana)","","","yes","Sun 17:45 — atmospheric"],
+    ["Basilica Sts Peter &amp; Paul (€5)","","","yes","Sun 18:30 — Mucha-style stained glass"],
+    ["Rotunda of St. Martin","","","yes","Sun 19:00 — 11th c., oldest in Prague"],
+    ["South-west walls sunset","","","yes","Sun 20:48 — BEST view in Prague ⭐"]
+  ]},
+  { title: "Walk-in options (no booking)", rows: [
+    ["Speculum Alchemiae","","","","Haštalská 1 — 200 CZK cash, 30 min, last tour 17:30"],
+    ["Prague Underground & Ghost Tour","","","","Was Sun 15:25 — REMOVED. Cancel €28 booking or reschedule."],
+    ["Klementinum + Astronomical Tower","","","","Rain backup — €10, 1 hr"]
   ]},
   { title: "Not covered by any tour", rows: [
-    ["Petřín Hill viewpoint","no","no","no","Optional — afternoon window"],
+    ["Petřín Hill viewpoint","no","no","no","Optional — no current window"],
     ["Wenceslas Square deep history","no","no","no","You walk past Mon + Tue"],
     ["Malá Strana deep walk","no","no","no","You pass through Sat Castle Tour"],
-    ["Letná Park sunset + beer garden","no","no","no","✅ Tue 20:00"],
-    ["John Lennon Wall","no","no","no","✅ Sun 14:00 (Kafka tour ends here)"],
-    ["Klementinum + Astronomical Tower","no","no","no","Rain backup — €10, 1 hr"]
+    ["Letná Park sunset + beer garden","no","no","no","✅ Tue 20:00 — separate plan"]
   ]}
 ];
-const COVERAGE_VERDICT = "<strong>Verdict:</strong> Minimal overlap. Sun Underground mentions alchemy briefly (~5 min) vs. Mon Speculum is a separate 30-min deep-dive (walk-in only). Powder Gate is the meeting point for Sat + Sun tours but they head different directions. Charles Bridge crossed many times — that's a feature, not duplication. <strong>Free 30-min window?</strong> Klementinum Tower or Lennon Wall (already on the Sun route).";
+const COVERAGE_VERDICT = "<strong>Verdict:</strong> Strong coverage across two cultural anchors (Old Town/Jewish Quarter via Kafka tour, fortress history via Vyšehrad). <em>Sunday's Underground tour is removed</em> — Vyšehrad replaces it, with five interior/exterior stops + the best sunset view in Prague. Charles Bridge crossed many times — feature, not duplication. <strong>Free 30-min window?</strong> Klementinum Tower (rain backup) or Petřín if Sat goes faster than expected.";
 
 const TRANSIT = [
   { day: "SAT", title: "Náplavka + Strahov + Castle day", km: "~6 km + tram", time: "90 min walk + tram", rows: [
@@ -2310,19 +2331,21 @@ const TRANSIT = [
     ["leg","Manufaktura → Hostel","500m","7 min"],
     ["leg","Black Angel's → Mlejnice → Bridge → Hostel","700m","10 min"]
   ]},
-  { day: "SUN", title: "U Elektry flea trek + vintage day", km: "~9 km + metro", time: "110 min walk + transit", rows: [
-    ["leg","Hostel → Náměstí Republiky metro","400m","5 min"],
-    ["mode","Metro: Náměstí Republiky → Hloubětín","—","12 min"],
-    ["leg","Hloubětín → shuttle/tram 25 → U Elektry","—","10 min"],
-    ["leg","U Elektry browse","walking inside","2 hours"],
-    ["leg","U Elektry → metro back to Old Town","—","30 min total"],
-    ["leg","Powder Tower → Kafka Tour walking","~3 km","2h45min guided"],
-    ["leg","John Lennon Wall → Sisters Bistro","1.1 km","15 min"],
-    ["leg","Sisters → Underground meeting","500m","8 min"],
-    ["leg","Underground → Bohemian Retro","400m","5 min"],
-    ["leg","Bohemian Retro → Lula Vintage","1.5 km","18 min"],
-    ["leg","Lula → Hostel","1.5 km","18 min"],
-    ["leg","Hostel → Mlejnice","200m","3 min"]
+  { day: "SUN", title: "Kafka + Strahov + Vyšehrad sunset", km: "~7 km + tram + 2 metro", time: "100 min walk + transit", rows: [
+    ["leg","Hostel → Powder Tower (Kafka meeting)","400m","5 min"],
+    ["leg","Kafka Tour walking → John Lennon Wall","~3 km","2h45min guided"],
+    ["leg","Lennon Wall → U Hrocha (Thunovská 10)","200m","3 min"],
+    ["leg","U Hrocha → Tram 22 Malostranská stop","100m","2 min"],
+    ["mode","Tram 22: Malostranská → Pohořelec","—","15 min"],
+    ["leg","Pohořelec → Strahov Library","300m","5 min"],
+    ["leg","Strahov → Loretánská → Lesser Town","1.2 km","20 min descent"],
+    ["leg","Cross Charles Bridge → Manufaktura (Karlova 26)","500m","7 min"],
+    ["leg","Manufaktura → Můstek metro","600m","8 min"],
+    ["mode","Metro Line C: Můstek → Vyšehrad","—","15 min"],
+    ["leg","Vyšehrad metro → fortress (Cihelná brána)","300m","5 min"],
+    ["leg","Casemates → Slavín → Basilica → Rotunda → walls","~1 km inside","4 hours"],
+    ["mode","Metro Line C: Vyšehrad → Můstek","—","12 min"],
+    ["leg","Můstek → Mlejnice (hostel area)","500m","7 min"]
   ]},
   { day: "MON", title: "Bridge day (4 crossings) + shopping cluster", km: "~6 km + 2 metro", time: "90 min walk", rows: [
     ["leg","Hostel → Café Savoy via Bridge (DAYLIGHT 1)","1.8 km","22 min"],
@@ -2526,8 +2549,8 @@ function renderBudget() {
   });
   bs.appendChild(el(`<div class="bstat total">
     <div class="lbl">Grand total</div>
-    <div class="num">€1,111</div>
-    <div class="inr">₹103,930</div>
+    <div class="num">€1,044</div>
+    <div class="inr">₹97,665</div>
   </div>`));
   const tbody = document.querySelector("#t-budget tbody");
   BUDGET.forEach(([d, i, e, r, n]) => {
